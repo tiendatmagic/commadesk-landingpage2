@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { TextBlurWipe } from '@/components/ui/TextBlurWipe';
+import { ArrowRightIcon } from '@/components/ui/UIIcons';
 
 export interface SubpageFeatureItem {
   id: string;
@@ -28,66 +29,125 @@ export function SubpageFeaturesGrid({
   subtitle,
   features,
 }: SubpageFeaturesGridProps) {
+  const [activeId, setActiveId] = useState<string>(features[0]?.id ?? '');
+
+  const handleJump = (id: string) => {
+    setActiveId(id);
+    const el = document.getElementById(`feature-${id}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
     <section
       id="capabilities"
-      className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl shadow-[0_1px_2px_rgba(17,24,39,0.05)] border border-slate-900/[0.08] overflow-hidden relative pt-14 sm:pt-20 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12"
+      className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl border border-[#E4E7EC] overflow-hidden relative pt-14 sm:pt-20 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12"
     >
-      {/* Header */}
-      <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14">
-        <p className="text-[13px] font-medium text-[#6B7487] mb-2">
-          {badge}
-        </p>
-        <TextBlurWipe
-          as="h2"
-          className="text-[28px] sm:text-4xl font-semibold text-[#111827] tracking-[-0.02em] leading-[1.12]"
-        >
-          {title}
-        </TextBlurWipe>
-        <p className="mt-3 text-[14px] sm:text-[16px] text-[#4B5565] max-w-xl mx-auto leading-relaxed">
-          {subtitle}
-        </p>
-      </div>
-
-      {/* Capabilities Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-[1360px] mx-auto">
-        {features.map((item) => (
-          <div
-            key={item.id}
-            className="group relative rounded-2xl bg-[#F5F7FA] border border-slate-900/[0.08] p-6 hover:bg-white hover:border-slate-900/[0.15] transition-colors duration-150 flex flex-col justify-between"
+      <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Left Sticky Storytelling Rail */}
+        <div className="scroll-blur-reveal lg:col-span-4 lg:sticky lg:top-28">
+          <p className="text-[13px] font-medium text-[#FF4D38] mb-2">
+            {badge}
+          </p>
+          <TextBlurWipe
+            as="h2"
+            className="text-[28px] sm:text-4xl font-semibold text-[#111827] tracking-[-0.025em] leading-[1.12]"
           >
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[12px] font-medium text-[#6B7487]">
-                  {item.tag}
-                </span>
-                {item.icon && (
-                  <div className="w-8 h-8 rounded-lg bg-white border border-slate-900/[0.08] flex items-center justify-center text-[#4B5565] group-hover:text-[#FF4D38] transition-colors">
-                    {item.icon}
+            {title}
+          </TextBlurWipe>
+          <p className="mt-3 text-[15px] text-[#4B5565] leading-relaxed">
+            {subtitle}
+          </p>
+
+          {/* Clickable Feature Index */}
+          <nav className="hidden lg:block mt-8 pt-6 border-t border-[#E4E7EC] space-y-1">
+            {features.map((item, idx) => {
+              const isActive = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleJump(item.id)}
+                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left cursor-pointer transition-colors ${
+                    isActive
+                      ? 'bg-[#FFF5F3] text-[#111827] font-semibold'
+                      : 'text-[#4B5565] hover:bg-[#F9FAFB] hover:text-[#111827]'
+                  }`}
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <span
+                      className={`font-mono tabular-nums text-[12px] font-medium shrink-0 ${
+                        isActive ? 'text-[#FF4D38]' : 'text-[#98A2B3]'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[14px] truncate">{item.title}</span>
+                  </span>
+                  {isActive && <ArrowRightIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Right Editorial Feature Panels */}
+        <div className="lg:col-span-8 border-t border-[#E4E7EC]">
+          {features.map((item, idx) => {
+            const isActive = activeId === item.id;
+            return (
+              <div
+                key={item.id}
+                id={`feature-${item.id}`}
+                style={{ transitionDelay: `${Math.min(idx * 55, 260)}ms` }}
+                className="scroll-fade-up border-b border-[#E4E7EC]"
+              >
+                <div
+                  onMouseEnter={() => setActiveId(item.id)}
+                  className={`group py-7 sm:py-9 px-3 sm:px-6 -mx-3 sm:-mx-6 rounded-2xl transition-colors duration-200 flex flex-col sm:flex-row sm:items-start justify-between gap-5 ${
+                    isActive ? 'bg-[#F9FAFB]' : 'hover:bg-[#F9FAFB]/70'
+                  }`}
+                >
+                  <div className="flex items-start gap-4 sm:gap-5 min-w-0 flex-1">
+                    <span
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono tabular-nums text-[13px] font-semibold shrink-0 transition-colors duration-200 ${
+                        isActive
+                          ? 'bg-[#FF4D38] text-white'
+                          : 'bg-[#FFF5F3] text-[#FF4D38]'
+                      }`}
+                    >
+                      {item.icon ?? String(idx + 1).padStart(2, '0')}
+                    </span>
+
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-medium text-[#6B7280] mb-1">
+                        {item.tag}
+                      </p>
+                      <h3 className="text-[20px] sm:text-[22px] font-semibold text-[#111827] tracking-[-0.015em]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-[15px] text-[#4B5565] leading-relaxed max-w-xl">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                )}
-              </div>
 
-              <h3 className="text-[18px] font-semibold text-[#111827] tracking-[-0.01em]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-[14px] text-[#4B5565] leading-relaxed font-normal">
-                {item.description}
-              </p>
-            </div>
-
-            {item.metricBadge && (
-              <div className="mt-5 pt-3.5 border-t border-slate-900/[0.06] flex items-baseline justify-between">
-                <span className="text-[12px] text-[#6B7487] font-normal">
-                  {item.metricBadge.label}
-                </span>
-                <span className="font-mono tabular-nums text-[12.5px] font-medium text-[#111827]">
-                  {item.metricBadge.value}
-                </span>
+                  {item.metricBadge && (
+                    <div className="pl-14 sm:pl-0 sm:text-right shrink-0">
+                      <span className="block text-[11.5px] text-[#6B7280]">
+                        {item.metricBadge.label}
+                      </span>
+                      <span className="inline-block mt-1 px-3 py-1 rounded-full bg-white border border-[#E4E7EC] font-mono tabular-nums text-[12px] font-medium text-[#111827]">
+                        {item.metricBadge.value}
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
-            )}
-          </div>
-        ))}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

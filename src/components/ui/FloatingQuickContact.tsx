@@ -52,7 +52,7 @@ export function FloatingQuickContact() {
 
           <div className="space-y-2">
             <a
-              href="#contact"
+              href="/#contact"
               onClick={() => setOpen(false)}
               className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#FF4D38] hover:bg-[#E03E2A] text-white text-[13.5px] font-medium shadow-[0_4px_12px_rgba(255,77,56,0.22)] transition-colors"
             >
@@ -79,7 +79,7 @@ export function FloatingQuickContact() {
             </a>
 
             <a
-              href="#suite"
+              href="/#suite"
               onClick={() => setOpen(false)}
               className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#E4E7EC] text-[#475467] hover:text-[#101828] text-[13px] font-medium transition-colors"
             >

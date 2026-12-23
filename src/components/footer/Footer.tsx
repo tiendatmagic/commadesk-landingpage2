@@ -20,7 +20,7 @@ export function Footer() {
       {/* Upper Section */}
       <div className="max-w-[1360px] mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 text-left">
         {/* Col 1: Bio & Branding */}
-        <div className="md:col-span-7 lg:col-span-7 xl:col-span-3 text-left">
+        <div className="scroll-fade-up delay-75 md:col-span-7 lg:col-span-7 xl:col-span-3 text-left">
           <Link href="/" className="inline-flex items-center gap-2 mb-4">
             <div className="w-8 h-8 flex items-center justify-center">
               <img
@@ -40,11 +40,11 @@ export function Footer() {
 
           <div className="mt-5">
             <Link
-              href="/#features"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] bg-[#ECEFF4] hover:bg-slate-200/80 border border-slate-900/[0.08] text-[#111827] text-[13px] font-medium transition-colors"
+              href="/#suite"
+              className="group inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] bg-[#ECEFF4] hover:bg-slate-200/80 border border-slate-900/[0.08] text-[#111827] text-[13px] font-medium transition-colors"
             >
               <span>{isVi ? "Khám phá 13 phân hệ" : "Explore 13 modules"}</span>
-              <ArrowRightIcon className="w-3.5 h-3.5 text-[#6B7487]" />
+              <ArrowRightIcon className="w-3.5 h-3.5 text-[#6B7487] transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -80,7 +80,7 @@ export function Footer() {
         </div>
 
         {/* Col 2: Navigation Links */}
-        <div className="md:col-span-12 lg:col-span-12 xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 text-left pt-4 md:pt-6 xl:pt-0 border-t xl:border-t-0 border-slate-900/[0.06]">
+        <div className="scroll-fade-up delay-150 md:col-span-12 lg:col-span-12 xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 text-left pt-4 md:pt-6 xl:pt-0 border-t xl:border-t-0 border-slate-900/[0.06]">
           <div className="space-y-3">
             <h4 className="text-[14px] font-medium text-[#111827]">
               {t.footer.columns.products}
@@ -165,7 +165,7 @@ export function Footer() {
         </div>
 
         {/* Col 3 on Mobile & XL Desktop */}
-        <div className="block md:hidden xl:block xl:col-span-2 space-y-2.5 shrink-0 text-left pt-2 xl:pt-0">
+        <div className="scroll-fade-up delay-200 block md:hidden xl:block xl:col-span-2 space-y-2.5 shrink-0 text-left pt-2 xl:pt-0">
           <h4 className="text-[14px] font-medium text-[#111827]">
             {t.footer.followUs}
           </h4>

@@ -28,6 +28,7 @@ export function Hero1Section() {
       id="hero1Card"
       className="canvas-card bg-white rounded-2xl sm:rounded-3xl border border-[#E4E7EC] overflow-hidden relative pt-24 sm:pt-28 md:pt-32 pb-10 sm:pb-14 px-4 sm:px-6 md:px-8 text-center min-h-[78vh] sm:min-h-[84vh] flex flex-col justify-center"
     >
+      <div className="relative z-10 w-full flex flex-col justify-center">
       {/* Central Graphic Network */}
       <HeroGraphicNetwork />
 
@@ -91,6 +92,7 @@ export function Hero1Section() {
             ))}
           </div>
         )}
+      </div>
       </div>
     </section>
   );

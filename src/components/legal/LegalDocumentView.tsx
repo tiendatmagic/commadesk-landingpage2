@@ -107,10 +107,10 @@ export function LegalDocumentView({ docKey }: LegalDocumentViewProps) {
           </div>
 
           {/* Center Title & Metadata */}
-          <div className="max-w-4xl mx-auto text-center is-revealed">
+          <div className="subpage-hero-enter max-w-4xl mx-auto text-center">
             <TextBlurWipe
               as="h1"
-              className="is-revealed text-[32px] sm:text-4xl md:text-5xl lg:text-[56px] font-semibold text-[#111827] tracking-[-0.025em] leading-[1.08] break-words"
+              className="text-[32px] sm:text-4xl md:text-5xl lg:text-[56px] font-semibold text-[#101828] tracking-[-0.025em] leading-[1.08] break-words"
             >
               {doc.title}
             </TextBlurWipe>
@@ -151,7 +151,8 @@ export function LegalDocumentView({ docKey }: LegalDocumentViewProps) {
               {doc.highlights.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl bg-[#F5F7FA] border border-slate-900/[0.08] p-5 hover:bg-white hover:border-slate-900/[0.15] transition-colors duration-150"
+                  style={{ transitionDelay: `${idx * 75}ms` }}
+                  className="scroll-fade-up elevate-card rounded-2xl bg-white border border-[#E4E7EC] p-5 shadow-[0_1px_3px_rgba(16,24,40,0.03)]"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <CheckCircleIcon className="w-4 h-4 text-[#16A34A] shrink-0" />

@@ -19,16 +19,28 @@ export function useScrollReveal() {
       }
     };
 
+    const hideElBelowFold = (el: HTMLElement) => {
+      if (el.classList.contains('is-revealed')) {
+        el.classList.remove('is-revealed');
+        el.querySelectorAll('.text-blur-wipe').forEach((w) =>
+          w.classList.remove('is-revealed')
+        );
+      }
+    };
+
     if (!('IntersectionObserver' in window)) {
       revealElements.forEach(revealEl);
       return;
     }
 
     const checkViewport = () => {
+      const vh = window.innerHeight;
       revealElements.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.92 && rect.bottom >= -50) {
+        if (rect.top <= vh * 0.88 && rect.bottom >= 0) {
           revealEl(el);
+        } else if (rect.top > vh + 60) {
+          hideElBelowFold(el);
         }
       });
     };
@@ -39,14 +51,17 @@ export function useScrollReveal() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
           if (entry.isIntersecting) {
-            revealEl(entry.target as HTMLElement);
+            revealEl(el);
+          } else if (entry.boundingClientRect.top > window.innerHeight + 60) {
+            hideElBelowFold(el);
           }
         });
       },
       {
-        threshold: 0.06,
-        rootMargin: '40px 0px -20px 0px',
+        threshold: 0.12,
+        rootMargin: '0px 0px -70px 0px',
       }
     );
 

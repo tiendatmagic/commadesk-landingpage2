@@ -230,10 +230,11 @@ export default function ReleaseNotesPage() {
 
           {/* Timeline Stream */}
           <div className="max-w-4xl mx-auto space-y-6">
-            {filteredReleases.map((release) => (
+            {filteredReleases.map((release, rIdx) => (
               <div
-                key={release.version}
-                className="p-6 sm:p-8 rounded-2xl bg-[#F5F7FA] border border-slate-900/[0.08] space-y-5"
+                key={`${activeFilter}-${release.version}`}
+                style={{ animationDelay: `${rIdx * 60}ms` }}
+                className="suite-panel-enter elevate-card p-6 sm:p-8 rounded-2xl bg-white border border-[#E4E7EC] shadow-[0_1px_3px_rgba(16,24,40,0.03)] space-y-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-900/[0.06]">
                   <div className="flex items-center gap-3">
@@ -257,7 +258,8 @@ export default function ReleaseNotesPage() {
                   {release.highlights.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-white border border-slate-900/[0.08] space-y-1"
+                      style={{ animationDelay: `${idx * 55}ms` }}
+                      className="row-slide-in p-4 rounded-xl bg-[#F9FAFB] border border-[#E4E7EC] hover:bg-white transition-colors space-y-1"
                     >
                       <div className="flex items-center gap-2.5">
                         <span
@@ -290,7 +292,7 @@ export default function ReleaseNotesPage() {
           </div>
 
           {/* Bottom CTA */}
-          <div className="max-w-4xl mx-auto mt-10 p-6 sm:p-8 rounded-2xl bg-[#F5F7FA] border border-slate-900/[0.08] text-center space-y-3">
+          <div className="scroll-scale-up max-w-4xl mx-auto mt-10 p-6 sm:p-8 rounded-2xl bg-[#F9FAFB] border border-[#E4E7EC] text-center space-y-3">
             <h2 className="text-[20px] font-semibold text-[#111827]">
               {isVi ? 'Tìm hiểu chi tiết tính năng nghiệp vụ' : 'Explore feature guides and operations'}
             </h2>

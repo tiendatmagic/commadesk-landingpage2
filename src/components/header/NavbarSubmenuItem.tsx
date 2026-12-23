@@ -30,9 +30,9 @@ export function NavbarSubmenuItem({ item, onClick, variant = 'desktop' }: Navbar
       <Link
         href={item.href}
         onClick={onClick}
-        className="group flex items-start gap-2.5 p-2 rounded-xl hover:bg-white text-slate-700 hover:text-gray-950 transition-colors border border-transparent hover:border-slate-200/80 text-left w-full"
+        className="group flex items-start gap-2.5 p-2 rounded-xl hover:bg-white text-slate-700 hover:text-gray-950 hover:translate-x-0.5 transition-[transform,background-color,border-color,color] duration-200 border border-transparent hover:border-slate-200/80 text-left w-full"
       >
-        <div className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 shadow-2xs text-[#FF4D38] group-hover:bg-[#FF4D38]/10 group-hover:border-[#FF4D38]/30 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+        <div className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 shadow-2xs text-[#FF4D38] group-hover:bg-[#FF4D38]/10 group-hover:border-[#FF4D38]/30 group-hover:scale-110 flex items-center justify-center shrink-0 mt-0.5 transition-[transform,background-color,border-color] duration-200">
           <ModuleIcon name={item.iconName} className="w-3.5 h-3.5" />
         </div>
         <div className="flex-1 min-w-0">
@@ -53,9 +53,9 @@ export function NavbarSubmenuItem({ item, onClick, variant = 'desktop' }: Navbar
     <Link
       href={item.href}
       onClick={onClick}
-      className="group flex items-start gap-3 p-2 sm:p-2.5 rounded-2xl hover:bg-slate-50/90 border border-transparent hover:border-slate-200/70 transition-colors text-left w-full"
+      className="group flex items-start gap-3 p-2 sm:p-2.5 rounded-2xl hover:bg-slate-50/90 hover:translate-x-0.5 border border-transparent hover:border-slate-200/70 transition-[transform,background-color,border-color] duration-200 text-left w-full"
     >
-      <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 shadow-2xs text-[#FF4D38] group-hover:bg-[#FF4D38]/10 group-hover:border-[#FF4D38]/30 flex items-center justify-center shrink-0 transition-colors mt-0.5">
+      <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 shadow-2xs text-[#FF4D38] group-hover:bg-[#FF4D38]/10 group-hover:border-[#FF4D38]/30 group-hover:scale-110 flex items-center justify-center shrink-0 transition-[transform,background-color,border-color] duration-200 mt-0.5">
         <ModuleIcon name={item.iconName} className="w-4 h-4" />
       </div>
       <div className="flex-1 min-w-0">
@@ -106,7 +106,7 @@ export function MobileAccordionTrigger({
     <button
       type="button"
       onClick={onToggle}
-      className={`w-full group flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-colors cursor-pointer ${
+      className={`w-full group flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-[background-color,color,transform] duration-150 active:scale-[0.98] cursor-pointer ${
         isOpen
           ? 'bg-slate-100/90 text-slate-950 font-bold'
           : 'text-slate-800 hover:bg-slate-100/80 active:bg-slate-200/60 font-semibold'

@@ -3,7 +3,12 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { CheckCircleIcon } from '@/components/ui/UIIcons';
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  MailIcon,
+  PhoneIcon,
+} from '@/components/ui/UIIcons';
 
 interface SubpageCTAProps {
   moduleName: string;
@@ -15,50 +20,59 @@ export function SubpageCTA({ moduleName }: SubpageCTAProps) {
   return (
     <section
       id="demo"
-      className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl border border-slate-900/[0.08] p-6 sm:p-12 md:p-16 relative overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.05)] text-[#111827]"
+      className="canvas-card scroll-scale-up scroll-mt-24 bg-[#FF4D38] rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-16 relative overflow-hidden text-white"
     >
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <p className="text-[13px] font-medium text-[#6B7487] mb-3">
+      <div className="max-w-4xl mx-auto text-center">
+        <p className="text-[13px] font-medium text-white/80 mb-3">
           {language === 'vi'
             ? `Triển khai ${moduleName}`
             : `Deploy ${moduleName}`}
         </p>
 
-        <h2 className="text-[28px] sm:text-4xl md:text-[42px] font-semibold tracking-[-0.02em] text-[#111827] leading-[1.12]">
+        <h2 className="text-[28px] sm:text-4xl md:text-[42px] font-semibold tracking-[-0.025em] text-white leading-[1.12]">
           {t.subpages.readyToElevate}
         </h2>
 
-        <p className="mt-4 text-[14px] sm:text-[16px] text-[#4B5565] font-normal leading-relaxed max-w-xl mx-auto">
+        <p className="mt-3 text-[15px] sm:text-[16.5px] text-white/85 font-normal leading-relaxed max-w-xl mx-auto">
           {t.subpages.ctaSubtitle}
         </p>
 
-        <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-xs sm:max-w-none mx-auto">
-          <Link
-            href="/#features"
-            className="inline-flex items-center justify-center w-full sm:w-auto h-11 px-6 rounded-[10px] bg-[#FF4D38] hover:bg-[#E03E2A] text-white font-medium text-[14px] transition-[background-color,transform] duration-150 active:scale-[0.98] text-center"
+        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-xs sm:max-w-none mx-auto">
+          <a
+            href="mailto:contact@aqptech.vn"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-[#FFF5F3] text-[#FF4D38] font-semibold text-[14px] transition-[background-color,transform] duration-150 active:scale-[0.98] text-center"
           >
-            {language === 'vi' ? 'Khám phá tất cả các phân hệ' : 'Explore all modules'}
-          </Link>
-          <Link
-            href="/#integrations"
-            className="inline-flex items-center justify-center w-full sm:w-auto h-11 px-5 rounded-[10px] bg-[#ECEFF4] hover:bg-slate-200/80 text-[#111827] font-medium text-[14px] border border-slate-900/[0.08] transition-[background-color,transform] duration-150 active:scale-[0.98] text-center"
+            <MailIcon className="w-4 h-4 shrink-0" />
+            <span>contact@aqptech.vn</span>
+          </a>
+          <a
+            href="tel:+84378053305"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-11 px-5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium text-[14px] border border-white/30 transition-colors"
           >
-            {language === 'vi' ? 'Các phân hệ tích hợp' : 'Integrations'}
+            <PhoneIcon className="w-4 h-4 shrink-0" />
+            <span>0378053305</span>
+          </a>
+          <Link
+            href="/#suite"
+            className="group inline-flex items-center justify-center gap-1.5 w-full sm:w-auto h-11 px-5 rounded-xl bg-transparent hover:bg-white/15 text-white font-medium text-[14px] border border-white/25 transition-colors"
+          >
+            <span>{language === 'vi' ? 'Xem phân hệ khác' : 'All modules'}</span>
+            <ArrowRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-slate-900/[0.06] flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-[13px] text-[#6B7487]">
+        <div className="mt-9 pt-6 border-t border-white/20 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-[13px] text-white/85">
           <span className="flex items-center gap-1.5">
-            <CheckCircleIcon className="w-4 h-4 text-[#16A34A]" />
+            <CheckCircleIcon className="w-4 h-4 text-white" />
             {language === 'vi' ? 'Phân quyền theo vai trò' : 'Role-based permissions'}
           </span>
           <span className="flex items-center gap-1.5">
-            <CheckCircleIcon className="w-4 h-4 text-[#16A34A]" />
-            {language === 'vi' ? 'Cô lập dữ liệu theo đơn vị' : 'Organization data isolation'}
+            <CheckCircleIcon className="w-4 h-4 text-white" />
+            {language === 'vi' ? 'Tách biệt dữ liệu chi nhánh' : 'Branch data isolation'}
           </span>
           <span className="flex items-center gap-1.5">
-            <CheckCircleIcon className="w-4 h-4 text-[#16A34A]" />
-            {language === 'vi' ? 'Nhật ký phê duyệt & kiểm soát' : 'Activity logs & approvals'}
+            <CheckCircleIcon className="w-4 h-4 text-white" />
+            {language === 'vi' ? 'Web, Máy tính & Di động' : 'Web, Desktop & Mobile'}
           </span>
         </div>
       </div>

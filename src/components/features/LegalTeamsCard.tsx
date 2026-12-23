@@ -8,9 +8,9 @@ export function LegalTeamsCard() {
   const { t } = useLanguage();
 
   return (
-    <div className="scroll-fade-up delay-200 bg-[#F5F7FA] rounded-2xl p-6 border border-slate-900/[0.08] hover:border-slate-900/[0.15] transition-colors duration-150 flex flex-col justify-between">
+    <div className="scroll-fade-up delay-200 elevate-card bg-white rounded-2xl p-6 border border-[#E4E7EC] shadow-[0_1px_3px_rgba(16,24,40,0.03)] flex flex-col justify-between">
       {/* Graphic: Hairline grid + Two angled documents + Ink Shield tile */}
-      <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08] mb-6 flex items-center justify-center min-h-[172px] relative overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+      <div className="bg-[#F9FAFB] rounded-xl p-6 border border-[#EAECF0] mb-6 flex items-center justify-center min-h-[172px] relative overflow-hidden">
         <div className="absolute inset-0 flex justify-between px-8 pointer-events-none opacity-60">
           <div className="w-px h-full bg-slate-900/[0.04]" />
           <div className="w-px h-full bg-slate-900/[0.04]" />
@@ -37,10 +37,10 @@ export function LegalTeamsCard() {
       </div>
 
       <div>
-        <h3 className="text-[18px] font-semibold text-[#111827] mb-1.5 tracking-[-0.01em]">
+        <h3 className="text-[18px] font-semibold text-[#101828] mb-1.5 tracking-[-0.01em]">
           {t.features.card3.title}
         </h3>
-        <p className="text-[14px] text-[#4B5565] leading-relaxed">
+        <p className="text-[14px] text-[#667085] leading-relaxed">
           {t.features.card3.desc}
         </p>
       </div>

@@ -3,6 +3,8 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { ScrollRevealManager } from "@/components/ui/ScrollRevealManager";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { FloatingQuickContact } from "@/components/ui/FloatingQuickContact";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -37,10 +39,12 @@ export default function RootLayout({
       lang="en"
       className={`scroll-smooth ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#F2F4F7] min-h-screen text-[#111827] py-3 sm:py-4 md:py-6 selection:bg-[#FF4D38] selection:text-white">
+      <body className="bg-[#F9FAFB] min-h-screen text-[#101828] py-3 sm:py-4 md:py-6 selection:bg-[#FF4D38] selection:text-white">
         <LanguageProvider>
+          <ScrollProgressBar />
           <ScrollRevealManager />
           {children}
+          <FloatingQuickContact />
         </LanguageProvider>
       </body>
     </html>

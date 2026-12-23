@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import { TextBlurWipe } from '@/components/ui/TextBlurWipe';
-import { ChevronDownIcon } from '@/components/ui/UIIcons';
+import { ArrowRightIcon, ChevronDownIcon } from '@/components/ui/UIIcons';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 export function FaqSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isVi = language === 'vi';
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleItem = (idx: number) => {
@@ -18,73 +19,88 @@ export function FaqSection() {
       id="faq"
       className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl border border-[#E4E7EC] overflow-hidden relative pt-14 sm:pt-20 md:pt-24 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12"
     >
-      {/* Header */}
-      <div className="scroll-blur-reveal text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-        <p className="text-[13px] font-medium text-[#667085] mb-2">
-          {t.faq.badge}
-        </p>
-        <TextBlurWipe
-          as="h2"
-          className="text-[28px] sm:text-4xl md:text-[42px] font-semibold text-[#101828] tracking-[-0.025em] leading-[1.12]"
-        >
-          {t.faq.title}
-        </TextBlurWipe>
-        <p className="text-blur-wipe-sub mt-3 text-[14.5px] sm:text-[16px] text-[#667085] max-w-xl mx-auto leading-relaxed">
-          {t.faq.subtitle}
-        </p>
-      </div>
+      <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Left Column: Sticky Editorial Title */}
+        <div className="scroll-blur-reveal lg:col-span-4 lg:sticky lg:top-28">
+          <p className="text-[13px] font-medium text-[#FF4D38] mb-2">
+            {t.faq.badge}
+          </p>
+          <TextBlurWipe
+            as="h2"
+            className="text-[28px] sm:text-4xl font-semibold text-[#111827] tracking-[-0.025em] leading-[1.12]"
+          >
+            {t.faq.title}
+          </TextBlurWipe>
+          <p className="text-blur-wipe-sub mt-3 text-[15px] text-[#4B5565] leading-relaxed">
+            {t.faq.subtitle}
+          </p>
 
-      {/* Accordion List */}
-      <div className="max-w-4xl mx-auto space-y-3">
-        {t.faq.items.map((item, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={item.q}
-              style={{ transitionDelay: `${Math.min(idx * 55, 280)}ms` }}
-              className={`scroll-fade-up rounded-2xl border transition-[background-color,border-color,box-shadow] duration-200 ${
-                isOpen
-                  ? 'bg-[#F9FAFB] border-[#D0D5DD] shadow-[0_4px_14px_rgba(16,24,40,0.05)]'
-                  : 'bg-white border-[#E4E7EC] hover:border-[#D0D5DD]'
-              }`}
-            >
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => toggleItem(idx)}
-                className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D38]/30"
-              >
-                <span className="text-[15px] sm:text-[16px] font-semibold text-[#101828] leading-snug">
-                  {item.q}
-                </span>
-                <span
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-200 ${
-                    isOpen
-                      ? 'bg-[#FF4D38] text-white rotate-180'
-                      : 'bg-[#F2F4F7] text-[#475467]'
-                  }`}
-                >
-                  <ChevronDownIcon className="w-4 h-4" />
-                </span>
-              </button>
+          <a
+            href="#contact"
+            className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#FF4D38] hover:text-[#E03E2A] transition-colors"
+          >
+            <span>{isVi ? 'Còn câu hỏi khác? Liên hệ AQPTech' : 'More questions? Talk to AQPTech'}</span>
+            <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </div>
 
+        {/* Right Column: Clean Hairline Accordion List */}
+        <div className="lg:col-span-8 border-t border-[#E4E7EC]">
+          {t.faq.items.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
               <div
-                className="faq-accordion-content"
-                data-open={isOpen ? 'true' : 'false'}
+                key={idx}
+                style={{ transitionDelay: `${Math.min(idx * 50, 260)}ms` }}
+                className="scroll-fade-up border-b border-[#E4E7EC]"
               >
-                <div className="faq-accordion-inner">
-                  <p
-                    className={`px-5 sm:px-6 pb-5 text-[14px] sm:text-[15px] text-[#475467] leading-relaxed transition-opacity duration-200 ${
-                      isOpen ? 'opacity-100' : 'opacity-0'
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => toggleItem(idx)}
+                  className="w-full flex items-center justify-between gap-6 py-5 sm:py-6 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D38]/30 rounded-lg"
+                >
+                  <div className="flex items-baseline gap-4 min-w-0">
+                    <span
+                      className={`font-mono tabular-nums text-[12px] font-medium shrink-0 transition-colors ${
+                        isOpen ? 'text-[#FF4D38]' : 'text-[#98A2B3]'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[16px] sm:text-[17px] font-semibold text-[#111827] group-hover:text-[#FF4D38] transition-colors leading-snug">
+                      {item.q}
+                    </span>
+                  </div>
+                  <span
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-200 ${
+                      isOpen
+                        ? 'bg-[#FF4D38] text-white rotate-180'
+                        : 'bg-[#F9FAFB] text-[#4B5565] group-hover:bg-[#FFF5F3] group-hover:text-[#FF4D38]'
                     }`}
                   >
-                    {item.a}
-                  </p>
+                    <ChevronDownIcon className="w-4 h-4" />
+                  </span>
+                </button>
+
+                <div
+                  className="faq-accordion-content"
+                  data-open={isOpen ? 'true' : 'false'}
+                >
+                  <div className="faq-accordion-inner">
+                    <p
+                      className={`pl-8 sm:pl-9 pr-4 pb-6 text-[14.5px] sm:text-[15px] text-[#4B5565] leading-relaxed max-w-2xl transition-opacity duration-200 ${
+                        isOpen ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    >
+                      {item.a}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

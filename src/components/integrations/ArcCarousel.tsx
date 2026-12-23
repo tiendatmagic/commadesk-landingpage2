@@ -136,9 +136,9 @@ export function ArcCarousel() {
   return (
     <section
       id="integrations"
-      className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl shadow-[0_1px_2px_rgba(17,24,39,0.05)] border border-slate-900/[0.08] overflow-hidden relative flex flex-col justify-center pt-14 sm:pt-20 md:pt-24 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12 text-center"
+      className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl border border-[#E4E7EC] overflow-hidden relative flex flex-col justify-center pt-14 sm:pt-20 md:pt-24 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12 text-center"
     >
-      <p className="text-[13px] font-medium text-[#6B7487] mb-2">
+      <p className="text-[13px] font-medium text-[#667085] mb-2">
         {t.integrations.badge}
       </p>
 
@@ -146,14 +146,14 @@ export function ArcCarousel() {
       <div className="scroll-blur-reveal delay-100">
         <TextBlurWipe
           as="h2"
-          className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-semibold text-[#111827] tracking-[-0.025em] max-w-3xl mx-auto leading-[1.12]"
+          className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-semibold text-[#101828] tracking-[-0.025em] max-w-3xl mx-auto leading-[1.12]"
         >
           {language === 'vi'
             ? ['Mọi chức năng vận hành', <br key="br3" />, 'hợp nhất trên một nền tảng']
             : ['All critical enterprise functions', <br key="br3" />, 'united under one roof']}
         </TextBlurWipe>
 
-        <p className="text-blur-wipe-sub mt-3 text-sm sm:text-base text-[#4B5565] font-normal leading-relaxed max-w-2xl mx-auto">
+        <p className="text-blur-wipe-sub mt-3 text-sm sm:text-base text-[#667085] font-normal leading-relaxed max-w-2xl mx-auto">
           {t.integrations.subtitle}
         </p>
       </div>
@@ -222,7 +222,7 @@ export function ArcCarousel() {
                     opacity,
                   }}
                 >
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 xl:w-[140px] xl:h-[140px] rounded-2xl bg-[#F5F7FA] flex items-center justify-center p-3.5 sm:p-4 md:p-5 lg:p-6 shadow-[0_4px_14px_rgba(17,24,39,0.05)] border border-slate-900/[0.08]">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 xl:w-[140px] xl:h-[140px] rounded-2xl bg-[#F9FAFB] flex items-center justify-center p-3.5 sm:p-4 md:p-5 lg:p-6 shadow-[0_4px_14px_rgba(16,24,40,0.05)] border border-[#E4E7EC]">
                     {APP_ICONS[app.id]}
                   </div>
                 </div>
@@ -242,13 +242,13 @@ export function ArcCarousel() {
         >
           <h3
             id="activeAppName"
-            className="text-xl sm:text-2xl font-semibold text-[#111827] tracking-[-0.015em]"
+            className="text-xl sm:text-2xl font-semibold text-[#101828] tracking-[-0.015em]"
           >
             {language === 'vi' ? (currentApp.nameVi || currentApp.name) : (currentApp.nameEn || currentApp.name)}
           </h3>
           <p
             id="activeAppDesc"
-            className="text-[14px] font-normal text-[#4B5565] mt-1 max-w-xl mx-auto"
+            className="text-[14px] font-normal text-[#667085] mt-1 max-w-xl mx-auto"
           >
             {language === 'vi' ? (currentApp.descVi || currentApp.desc) : (currentApp.descEn || currentApp.desc)}
           </p>

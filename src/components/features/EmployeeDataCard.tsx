@@ -23,14 +23,14 @@ export function EmployeeDataCard() {
   }, []);
 
   return (
-    <div className="scroll-fade-up delay-250 md:col-span-2 bg-[#F8FAFC] rounded-2xl p-6 border border-slate-900/[0.08] flex flex-col justify-between relative overflow-hidden">
+    <div className="scroll-fade-up delay-250 md:col-span-2 elevate-card bg-white rounded-2xl p-6 border border-[#E4E7EC] shadow-[0_1px_3px_rgba(16,24,40,0.03)] flex flex-col justify-between relative overflow-hidden">
       {/* Leading Module Icon */}
-      <div className="absolute top-6 left-6 w-10 h-10 rounded-xl bg-white border border-slate-900/[0.08] shadow-[0_1px_2px_rgba(17,24,39,0.05)] flex items-center justify-center text-[#FF4D38] z-20">
+      <div className="absolute top-6 left-6 w-10 h-10 rounded-xl bg-[#FFF1F0] border border-[#FFD4C9] flex items-center justify-center text-[#FF4D38] z-20">
         <FileTextIcon className="w-5 h-5" />
       </div>
 
       {/* Graphic Grid */}
-      <div className="relative bg-white rounded-xl p-4 sm:p-5 border border-slate-900/[0.08] mb-6 pl-14 sm:pl-16 shadow-[0_1px_2px_rgba(17,24,39,0.04)] overflow-hidden">
+      <div className="relative bg-[#F9FAFB] rounded-xl p-4 sm:p-5 border border-[#EAECF0] mb-6 pl-14 sm:pl-16 overflow-hidden">
         <div
           id="card4SlideTrack"
           className="grid grid-cols-1 lg:grid-cols-2 gap-4 transition-[transform,opacity] duration-300"
@@ -184,8 +184,8 @@ export function EmployeeDataCard() {
       </div>
 
       <div>
-        <h3 className="text-[18px] font-semibold text-[#111827] mb-1.5">{t.features.card4.title}</h3>
-        <p className="text-[14px] text-[#4B5565] leading-relaxed">
+        <h3 className="text-[18px] font-semibold text-[#101828] mb-1.5">{t.features.card4.title}</h3>
+        <p className="text-[14px] text-[#667085] leading-relaxed">
           {t.features.card4.desc}
         </p>
       </div>
