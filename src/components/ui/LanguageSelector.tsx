@@ -98,7 +98,7 @@ export function LanguageSelector({ variant = 'pill' }: LanguageSelectorProps) {
           />
 
           <div
-            className="nav-popover-enter absolute right-0 mt-2.5 w-48 rounded-2xl bg-white/98 backdrop-blur-xl border border-slate-200/90 shadow-[0_16px_40px_-8px_rgba(17,24,39,0.14),0_4px_12px_-2px_rgba(17,24,39,0.06)] py-1.5 z-50 origin-top-right overflow-hidden"
+            className="nav-popover-enter absolute right-0 mt-2.5 w-48 rounded-2xl bg-white/92 backdrop-blur-xl border border-slate-200/80 shadow-[0_16px_40px_-8px_rgba(17,24,39,0.14),0_4px_12px_-2px_rgba(17,24,39,0.06)] py-1.5 z-50 origin-top-right overflow-hidden"
             role="menu"
           >
             <div className="px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1">

@@ -202,18 +202,23 @@ export function Navbar() {
       {/* Floating Pill Navbar */}
       <header
         id="mainHeader"
-        className={`fixed left-1/2 -translate-x-1/2 z-50 w-full max-w-[1536px] px-2.5 sm:px-6 lg:px-8 pointer-events-none transition-[top] duration-300 ${
+        className={`fixed inset-x-0 mx-auto z-50 w-full max-w-[1536px] px-2.5 sm:px-6 lg:px-8 pointer-events-none transition-[top] duration-300 ${
           isScrolled ? "top-2.5 sm:top-4" : "top-3 sm:top-5"
         }`}
       >
         <div
           id="navbarPill"
-          className={`pointer-events-auto relative z-50 w-full px-4 sm:px-8 lg:px-12 h-14 sm:h-[60px] rounded-full border transition-[box-shadow,border-color,background-color] duration-300 flex items-center ${
-            isScrolled
-              ? "bg-white/95 backdrop-blur-xl border-slate-300/80 shadow-[0_14px_34px_-6px_rgba(17,24,39,0.12),0_4px_10px_-2px_rgba(17,24,39,0.05),inset_0_1px_0_rgba(255,255,255,0.95)]"
-              : "bg-white/92 backdrop-blur-xl border-slate-200/90 shadow-[0_6px_24px_-4px_rgba(17,24,39,0.08),0_2px_6px_-1px_rgba(17,24,39,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]"
-          }`}
+          className="pointer-events-auto relative z-50 w-full px-4 sm:px-8 lg:px-12 h-14 sm:h-[60px] rounded-full flex items-center"
         >
+          {/* Separate backdrop layer so child submenus don't get trapped inside navbarPill's backdrop root */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 rounded-full -z-10 border transition-[box-shadow,border-color,background-color] duration-300 ${
+              isScrolled
+                ? "bg-white/95 backdrop-blur-xl border-slate-300/80 shadow-[0_14px_34px_-6px_rgba(17,24,39,0.12),0_4px_10px_-2px_rgba(17,24,39,0.05),inset_0_1px_0_rgba(255,255,255,0.95)]"
+                : "bg-white/92 backdrop-blur-xl border-slate-200/90 shadow-[0_6px_24px_-4px_rgba(17,24,39,0.08),0_2px_6px_-1px_rgba(17,24,39,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]"
+            }`}
+          />
           <div className="max-w-[1360px] mx-auto w-full flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link
@@ -268,7 +273,7 @@ export function Navbar() {
                   onMouseMove={cancelLeaveTimeout}
                   onMouseLeave={handleMenuHoverLeave}
                   onWheel={(e) => e.stopPropagation()}
-                  className="nav-popover-enter absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-[calc(100vw-2rem)] max-w-[820px] rounded-3xl bg-white/98 backdrop-blur-xl border border-slate-200/90 shadow-[0_24px_48px_-12px_rgba(17,24,39,0.16),0_4px_12px_-2px_rgba(17,24,39,0.06)] p-4 sm:p-5 pb-6 z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto overscroll-contain custom-menu-scroll before:content-[''] before:absolute before:-top-4 before:left-0 before:right-0 before:h-4 before:pointer-events-auto"
+                  className="nav-popover-enter whitespace-normal absolute left-1/2 -translate-x-1/2 top-full mt-2.5 w-[calc(100vw-2rem)] max-w-[820px] rounded-3xl bg-white/92 backdrop-blur-xl border border-slate-200/80 shadow-[0_24px_48px_-12px_rgba(17,24,39,0.16),0_4px_12px_-2px_rgba(17,24,39,0.06)] p-4 sm:p-5 pb-6 z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto overscroll-contain custom-menu-scroll before:content-[''] before:absolute before:-top-4 before:left-0 before:right-0 before:h-4 before:pointer-events-auto"
                 >
                   <div className="flex items-center justify-between px-2 pb-3 mb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
@@ -376,7 +381,7 @@ export function Navbar() {
                   onMouseMove={cancelLeaveTimeout}
                   onMouseLeave={handleMenuHoverLeave}
                   onWheel={(e) => e.stopPropagation()}
-                  className="nav-popover-enter absolute left-1/2 -translate-x-1/2 top-full mt-3.5 w-[calc(100vw-2rem)] max-w-[460px] rounded-3xl bg-white/98 backdrop-blur-xl border border-slate-200/90 shadow-[0_24px_48px_-12px_rgba(17,24,39,0.16),0_4px_12px_-2px_rgba(17,24,39,0.06)] p-3.5 sm:p-4 z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto overscroll-contain custom-menu-scroll before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:pointer-events-auto"
+                  className="nav-popover-enter whitespace-normal absolute left-1/2 -translate-x-1/2 top-full mt-3.5 w-[calc(100vw-2rem)] max-w-[460px] rounded-3xl bg-white/92 backdrop-blur-xl border border-slate-200/80 shadow-[0_24px_48px_-12px_rgba(17,24,39,0.16),0_4px_12px_-2px_rgba(17,24,39,0.06)] p-3.5 sm:p-4 z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto overscroll-contain custom-menu-scroll before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:pointer-events-auto"
                 >
                   <div className="space-y-0.5 w-full">
                     {solutionsList.map((sol, idx) => (
@@ -444,7 +449,7 @@ export function Navbar() {
                   onMouseMove={cancelLeaveTimeout}
                   onMouseLeave={handleMenuHoverLeave}
                   onWheel={(e) => e.stopPropagation()}
-                  className="nav-popover-enter absolute left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 top-full mt-3.5 w-[calc(100vw-2rem)] max-w-[420px] rounded-3xl bg-white/98 backdrop-blur-xl border border-slate-200/90 shadow-[0_24px_48px_-12px_rgba(17,24,39,0.16),0_4px_12px_-2px_rgba(17,24,39,0.06)] p-3.5 sm:p-4 z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto overscroll-contain custom-menu-scroll before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:pointer-events-auto"
+                  className="nav-popover-enter whitespace-normal absolute left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0 top-full mt-3.5 w-[calc(100vw-2rem)] max-w-[420px] rounded-3xl bg-white/92 backdrop-blur-xl border border-slate-200/80 shadow-[0_24px_48px_-12px_rgba(17,24,39,0.16),0_4px_12px_-2px_rgba(17,24,39,0.06)] p-3.5 sm:p-4 z-50 max-h-[calc(100vh-5.5rem)] overflow-y-auto overscroll-contain custom-menu-scroll before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:pointer-events-auto"
                 >
                   <div className="space-y-0.5 w-full">
                     {resourcesList.map((res, idx) => (

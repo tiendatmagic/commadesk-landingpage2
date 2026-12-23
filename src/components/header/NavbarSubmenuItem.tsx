@@ -53,7 +53,7 @@ export function NavbarSubmenuItem({ item, onClick, variant = 'desktop' }: Navbar
     <Link
       href={item.href}
       onClick={onClick}
-      className="group flex items-start gap-3 p-2 sm:p-2.5 rounded-2xl hover:bg-slate-50/90 hover:translate-x-0.5 border border-transparent hover:border-slate-200/70 transition-[transform,background-color,border-color] duration-200 text-left w-full"
+      className="group flex items-start gap-3 p-2 sm:p-2.5 rounded-2xl hover:bg-slate-100/75 hover:translate-x-0.5 border border-transparent hover:border-slate-200/70 transition-[transform,background-color,border-color] duration-200 text-left w-full"
     >
       <div className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 shadow-2xs text-[#FF4D38] group-hover:bg-[#FF4D38]/10 group-hover:border-[#FF4D38]/30 group-hover:scale-110 flex items-center justify-center shrink-0 transition-[transform,background-color,border-color] duration-200 mt-0.5">
         <ModuleIcon name={item.iconName} className="w-4 h-4" />
@@ -65,7 +65,7 @@ export function NavbarSubmenuItem({ item, onClick, variant = 'desktop' }: Navbar
           </span>
         </div>
         {description && (
-          <p className="text-[12px] text-slate-500 line-clamp-2 mt-0.5 leading-snug break-words">
+          <p className="text-[12px] text-slate-500 whitespace-normal line-clamp-2 mt-0.5 leading-snug break-words">
             {description}
           </p>
         )}
