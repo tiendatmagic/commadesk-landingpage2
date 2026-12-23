@@ -19,14 +19,15 @@ export function InteractiveDigitalSignature({ isVi }: Props) {
 
   return (
     <ShowcaseCard
+      liveIndicator
       title={
         isVi
           ? "Sổ văn bản số & Ký duyệt điện tử"
           : "Digital Document Registry & e-Signing"
       }
       headerRight={
-        <span className="font-mono tabular-nums text-[12px] text-[#6B7487]">
-          Decree 30/2020/ND-CP
+        <span className="font-mono tabular-nums text-[12px] font-medium text-[#475467]">
+          {isVi ? "Nghị định 30/2020/NĐ-CP" : "Decree 30/2020/ND-CP"}
         </span>
       }
     >
@@ -38,8 +39,8 @@ export function InteractiveDigitalSignature({ isVi }: Props) {
           <div className="relative z-10 w-full max-w-[300px] sm:max-w-[360px] rounded-xl bg-white border border-slate-900/[0.1] shadow-[0_8px_24px_rgba(17,24,39,0.06)] p-5 overflow-hidden">
             <div className="flex items-center justify-between pb-3 border-b border-slate-900/[0.06] mb-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-7 h-7 rounded-lg bg-[#F5F7FA] border border-slate-900/[0.08] text-[#FF4D38] flex items-center justify-center">
-                  <FileTextIcon className="w-3.5 h-3.5" />
+                <span className="w-8 h-8 rounded-xl bg-[#FFF1F0] text-[#FF4D38] flex items-center justify-center">
+                  <FileTextIcon className="w-4 h-4" />
                 </span>
                 <div>
                   <p className="font-mono text-[12px] font-medium text-[#111827]">

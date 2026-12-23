@@ -18,7 +18,7 @@ export function ScrollRevealManager() {
       revealElements.forEach((el) => {
         const rect = el.getBoundingClientRect();
         // Nếu phần tử đang ở trong màn hình hoặc ở nửa trên màn hình
-        if (rect.top <= window.innerHeight * 0.9 && rect.bottom >= -50) {
+        if (rect.top <= window.innerHeight * 0.92 && rect.bottom >= -50) {
           el.classList.add('is-revealed');
           el.querySelectorAll('.text-blur-wipe').forEach((w) =>
             w.classList.add('is-revealed')

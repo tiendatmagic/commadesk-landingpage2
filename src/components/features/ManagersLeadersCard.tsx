@@ -40,9 +40,9 @@ export function ManagersLeadersCard() {
   const badge = badges[currentIdx];
 
   return (
-    <div className="scroll-fade-up delay-150 bg-[#F8FAFC] rounded-2xl p-6 border border-slate-900/[0.08] flex flex-col justify-between">
+    <div className="scroll-fade-up delay-150 elevate-card bg-white rounded-2xl p-6 border border-[#E4E7EC] shadow-[0_1px_3px_rgba(16,24,40,0.03)] flex flex-col justify-between">
       {/* Graphic: Concentric Rings & Stacked Cards */}
-      <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08] mb-6 flex items-center justify-center min-h-[176px] relative overflow-hidden shadow-[0_1px_2px_rgba(17,24,39,0.04)]">
+      <div className="bg-[#F9FAFB] rounded-xl p-6 border border-[#EAECF0] mb-6 flex items-center justify-center min-h-[176px] relative overflow-hidden">
         {/* Static Concentric Circles */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-48 h-48 rounded-full border border-slate-900/[0.05]" />
@@ -63,10 +63,10 @@ export function ManagersLeadersCard() {
               opacity: isFlipping ? 0 : 1,
             }}
           >
-            <span className="w-8 h-8 rounded-lg bg-[#F5F7FA] border border-slate-900/[0.08] text-[#111827] flex items-center justify-center">
+            <span className="w-8 h-8 rounded-lg bg-[#FFF1F0] text-[#FF4D38] flex items-center justify-center">
               {badge.icon}
             </span>
-            <span className="text-[14px] font-medium text-[#111827] whitespace-nowrap">
+            <span className="text-[14px] font-semibold text-[#101828] whitespace-nowrap">
               {badge.text}
             </span>
           </div>
@@ -74,8 +74,8 @@ export function ManagersLeadersCard() {
       </div>
 
       <div>
-        <h3 className="text-[18px] font-semibold text-[#111827] mb-1.5">{t.features.card2.title}</h3>
-        <p className="text-[14px] text-[#4B5565] leading-relaxed">
+        <h3 className="text-[18px] font-semibold text-[#101828] mb-1.5">{t.features.card2.title}</h3>
+        <p className="text-[14px] text-[#667085] leading-relaxed">
           {t.features.card2.desc}
         </p>
       </div>

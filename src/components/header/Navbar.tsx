@@ -280,7 +280,7 @@ export function Navbar() {
                       </span>
                     </div>
                     <Link
-                      href="/#features"
+                      href="/#suite"
                       onClick={closeAllMenus}
                       className="text-xs font-semibold text-[#FF4D38] hover:text-[#E03E2A] transition-colors inline-flex items-center gap-1"
                     >
@@ -465,7 +465,7 @@ export function Navbar() {
             <LanguageSelector variant="pill" />
 
             <Link
-              href="/#features"
+              href="/#suite"
               onClick={closeAllMenus}
               className="hidden lg:inline-flex items-center justify-center h-9 px-4 sm:px-5 rounded-full bg-gradient-to-b from-[#FF5D4A] to-[#FF432E] hover:from-[#FF4D38] hover:to-[#DC3522] text-white text-[13px] font-bold tracking-[-0.01em] shadow-[0_4px_14px_rgba(255,77,56,0.32),inset_0_1px_0_rgba(255,255,255,0.24)] hover:shadow-[0_6px_20px_rgba(255,77,56,0.42)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-[0.5px] active:scale-[0.97]"
             >
@@ -580,7 +580,7 @@ export function Navbar() {
             <div className="h-px bg-slate-100 my-3" />
 
             <Link
-              href="/#features"
+              href="/#suite"
               onClick={closeAllMenus}
               className="w-full h-11 px-4 rounded-full bg-gradient-to-b from-[#FF5D4A] to-[#FF432E] hover:from-[#FF4D38] hover:to-[#DC3522] text-white text-center text-[14px] font-bold shadow-[0_4px_14px_rgba(255,77,56,0.32)] transition-all flex items-center justify-center gap-2"
             >

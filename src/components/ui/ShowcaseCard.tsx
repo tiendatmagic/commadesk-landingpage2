@@ -26,7 +26,7 @@ export function ShowcaseTabBar<T extends string = string>({
 }: ShowcaseTabBarProps<T>) {
   return (
     <div
-      className={`flex items-center gap-1 p-1 bg-white rounded-[10px] border border-slate-900/[0.08] shadow-[0_1px_2px_rgba(17,24,39,0.04)] ${className}`}
+      className={`inline-flex items-center gap-1 p-1 bg-[#F2F4F7] rounded-xl border border-[#E4E7EC] ${className}`}
     >
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
@@ -35,22 +35,26 @@ export function ShowcaseTabBar<T extends string = string>({
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`inline-flex items-center gap-1.5 rounded-lg font-medium transition-colors duration-150 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 rounded-lg font-medium transition-[background-color,color,box-shadow] duration-150 cursor-pointer whitespace-nowrap ${
               compact ? 'px-2.5 py-1 text-[12px]' : 'px-3 py-1.5 text-[12.5px]'
             } ${
               isActive
-                ? 'bg-[#111827] text-white'
-                : 'text-[#4B5565] hover:text-[#111827] hover:bg-[#F5F7FA]'
+                ? 'bg-white text-[#101828] shadow-[0_1px_3px_rgba(16,24,40,0.08),0_1px_2px_rgba(16,24,40,0.04)]'
+                : 'text-[#667085] hover:text-[#101828]'
             }`}
           >
-            {tab.icon}
+            {tab.icon && (
+              <span className={isActive ? 'text-[#FF4D38]' : 'text-[#667085]'}>
+                {tab.icon}
+              </span>
+            )}
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
               <span
-                className={`font-mono tabular-nums text-[10px] font-medium px-1.5 py-0.5 rounded ${
+                className={`font-mono tabular-nums text-[10px] font-medium px-1.5 py-0.5 rounded-md ${
                   isActive
-                    ? 'bg-white/15 text-white'
-                    : 'bg-[#ECEFF4] text-[#4B5565]'
+                    ? 'bg-[#FFF1F0] text-[#C83220]'
+                    : 'bg-[#E4E7EC]/70 text-[#475467]'
                 }`}
               >
                 {tab.badge}
@@ -84,16 +88,16 @@ export function ShowcaseCard({
 
   return (
     <div
-      className={`relative w-full rounded-xl overflow-hidden bg-[#F5F7FA] p-3 sm:p-4 border border-slate-900/[0.08] text-left font-sans select-none ${className}`}
+      className={`relative w-full rounded-2xl overflow-hidden bg-white border border-[#E4E7EC] shadow-[0_1px_3px_rgba(16,24,40,0.04),0_4px_12px_rgba(16,24,40,0.02)] text-left font-sans select-none ${className}`}
     >
       {hasHeader && (
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5 pb-3 border-b border-slate-900/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-white border-b border-[#EAECF0]">
           {title ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
               {liveIndicator && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-50 shrink-0" />
               )}
-              <span className="text-[13px] font-medium text-[#111827]">
+              <span className="text-[13.5px] font-semibold text-[#101828] truncate">
                 {title}
               </span>
             </div>
@@ -101,11 +105,11 @@ export function ShowcaseCard({
             <div />
           )}
 
-          {headerRight && <div>{headerRight}</div>}
+          {headerRight && <div className="shrink-0">{headerRight}</div>}
         </div>
       )}
 
-      <div className={bodyClassName}>{children}</div>
+      <div className={`p-3.5 sm:p-5 bg-[#F9FAFB] ${bodyClassName}`}>{children}</div>
     </div>
   );
 }

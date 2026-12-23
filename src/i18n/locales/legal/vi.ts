@@ -134,7 +134,7 @@ export const legalVi: Record<LegalDocKey, LegalDocumentContent> = {
     contactDesc:
       'Cần gửi yêu cầu bảo vệ dữ liệu, rà soát cam kết bảo mật hoặc xác minh chính sách cho doanh nghiệp của bạn?',
     contactEmailLabel: 'Email Bảo Mật',
-    contactEmail: 'privacy@commadesk.com',
+    contactEmail: 'contact@aqptech.vn',
     entityLabel: 'Đơn vị Cung cấp Dịch vụ',
     entityValue: 'CommaDesk',
     securityCtaLabel: 'Xem Bảo Mật & Phân Quyền',
@@ -268,7 +268,7 @@ export const legalVi: Record<LegalDocKey, LegalDocumentContent> = {
     contactDesc:
       'Cần giải đáp về điều khoản cấp phép doanh nghiệp, Phụ lục Xử lý Dữ liệu (DPA) hoặc thông tin pháp lý chính thức?',
     contactEmailLabel: 'Email Pháp Lý',
-    contactEmail: 'legal@commadesk.com',
+    contactEmail: 'contact@aqptech.vn',
     entityLabel: 'Đơn vị Cung cấp Dịch vụ',
     entityValue: 'CommaDesk',
     securityCtaLabel: 'Xem Bảo Mật & Phân Quyền',

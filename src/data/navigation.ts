@@ -6,8 +6,8 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Modules', labelVi: 'Phân hệ', labelEn: 'Modules', href: '#features' },
-  { label: 'Solutions', labelVi: 'Giải pháp', labelEn: 'Solutions', href: '#features' },
+  { label: 'Modules', labelVi: 'Phân hệ', labelEn: 'Modules', href: '#suite' },
+  { label: 'Solutions', labelVi: 'Giải pháp', labelEn: 'Solutions', href: '#solutions' },
   { label: 'Platform & Trust', labelVi: 'Nền tảng & Bảo mật', labelEn: 'Platform & Trust', href: '/deployment' },
   { label: 'Resources', labelVi: 'Tài nguyên', labelEn: 'Resources', href: '/docs' },
 ];

@@ -7,20 +7,41 @@ interface GraphicProps {
 export function NetworkConnectingLines() {
   return (
     <svg
-      className="absolute inset-0 w-full h-full pointer-events-none stroke-slate-200"
+      className="absolute inset-0 w-full h-full pointer-events-none"
       strokeWidth="1.8"
     >
-      {/* Nhánh trái */}
-      <line x1="50%" y1="48%" x2="35%" y2="48%" />
-      <line x1="35%" y1="48%" x2="25%" y2="24%" />
-      <line x1="35%" y1="48%" x2="14%" y2="48%" />
-      <line x1="35%" y1="48%" x2="25%" y2="74%" />
+      {/* Base hairline branches */}
+      <g className="stroke-slate-200">
+        <line x1="50%" y1="48%" x2="35%" y2="48%" />
+        <line x1="35%" y1="48%" x2="25%" y2="24%" />
+        <line x1="35%" y1="48%" x2="14%" y2="48%" />
+        <line x1="35%" y1="48%" x2="25%" y2="74%" />
 
-      {/* Nhánh phải */}
-      <line x1="50%" y1="48%" x2="65%" y2="48%" />
-      <line x1="65%" y1="48%" x2="76%" y2="24%" />
-      <line x1="65%" y1="48%" x2="88%" y2="48%" />
-      <line x1="65%" y1="48%" x2="79%" y2="70%" />
+        <line x1="50%" y1="48%" x2="65%" y2="48%" />
+        <line x1="65%" y1="48%" x2="76%" y2="24%" />
+        <line x1="65%" y1="48%" x2="88%" y2="48%" />
+        <line x1="65%" y1="48%" x2="79%" y2="70%" />
+      </g>
+
+      {/* Flowing signal overlay */}
+      <g
+        className="network-flow-line"
+        stroke="#7C3AED"
+        strokeOpacity="0.45"
+        strokeWidth="2"
+        strokeDasharray="6 14"
+        strokeLinecap="round"
+      >
+        <line x1="50%" y1="48%" x2="35%" y2="48%" />
+        <line x1="35%" y1="48%" x2="25%" y2="24%" />
+        <line x1="35%" y1="48%" x2="14%" y2="48%" />
+        <line x1="35%" y1="48%" x2="25%" y2="74%" />
+
+        <line x1="50%" y1="48%" x2="65%" y2="48%" />
+        <line x1="65%" y1="48%" x2="76%" y2="24%" />
+        <line x1="65%" y1="48%" x2="88%" y2="48%" />
+        <line x1="65%" y1="48%" x2="79%" y2="70%" />
+      </g>
     </svg>
   );
 }

@@ -231,20 +231,20 @@ export function TestimonialsSection() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl shadow-[0_1px_2px_rgba(17,24,39,0.05)] border border-slate-900/[0.08] relative pt-14 sm:pt-20 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12 text-center overflow-hidden min-h-[720px] lg:min-h-[780px] flex flex-col justify-center items-center"
+      className="canvas-card scroll-mt-24 bg-white rounded-2xl sm:rounded-3xl border border-[#E4E7EC] relative pt-14 sm:pt-20 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12 text-center overflow-hidden min-h-[720px] lg:min-h-[780px] flex flex-col justify-center items-center"
     >
       {/* Section Header */}
       <div className="scroll-blur-reveal max-w-3xl mx-auto mb-6 sm:mb-8 md:mb-10">
-        <p className="text-[13px] font-medium text-[#6B7487] mb-2">
+        <p className="text-[13px] font-medium text-[#667085] mb-2">
           {t.testimonials.badge}
         </p>
         <TextBlurWipe
           as="h2"
-          className="text-2xl sm:text-4xl md:text-[42px] font-semibold text-[#111827] tracking-[-0.025em] leading-[1.12]"
+          className="text-2xl sm:text-4xl md:text-[42px] font-semibold text-[#101828] tracking-[-0.025em] leading-[1.12]"
         >
           {t.testimonials.title}
         </TextBlurWipe>
-        <p className="text-blur-wipe-sub mt-3 text-sm sm:text-base text-[#4B5565] max-w-2xl mx-auto leading-relaxed">
+        <p className="text-blur-wipe-sub mt-3 text-sm sm:text-base text-[#667085] max-w-2xl mx-auto leading-relaxed">
           {t.testimonials.subtitle}
         </p>
       </div>

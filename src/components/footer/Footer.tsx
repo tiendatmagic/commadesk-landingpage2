@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { FOOTER_LINKS } from "@/data/navigation";
 import {
-  InstagramIcon,
-  TwitterIcon,
-  TikTokIcon,
   ArrowRightIcon,
+  GlobeIcon,
+  MailIcon,
+  PhoneIcon,
 } from "@/components/ui/UIIcons";
 
 export function Footer() {
@@ -50,33 +50,33 @@ export function Footer() {
         </div>
 
         {/* Col 3 on Tablet & LG Laptop */}
-        <div className="hidden md:flex xl:hidden md:col-span-5 lg:col-span-5 flex-col md:items-end justify-start space-y-3 text-right">
+        <div className="hidden md:flex xl:hidden md:col-span-5 lg:col-span-5 flex-col md:items-end justify-start space-y-2.5 text-right">
           <h4 className="text-[14px] font-medium text-[#111827]">
             {t.footer.followUs}
           </h4>
-          <div className="flex items-center gap-2">
-            <a
-              href="#"
-              aria-label="Instagram"
-              className="w-10 h-10 rounded-[10px] bg-[#F5F7FA] hover:bg-[#ECEFF4] border border-slate-900/[0.08] text-[#4B5565] hover:text-[#111827] flex items-center justify-center transition-colors shrink-0"
-            >
-              <InstagramIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="#"
-              aria-label="X Twitter"
-              className="w-10 h-10 rounded-[10px] bg-[#F5F7FA] hover:bg-[#ECEFF4] border border-slate-900/[0.08] text-[#4B5565] hover:text-[#111827] flex items-center justify-center transition-colors shrink-0"
-            >
-              <TwitterIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="#"
-              aria-label="TikTok"
-              className="w-10 h-10 rounded-[10px] bg-[#F5F7FA] hover:bg-[#ECEFF4] border border-slate-900/[0.08] text-[#4B5565] hover:text-[#111827] flex items-center justify-center transition-colors shrink-0"
-            >
-              <TikTokIcon className="w-4 h-4" />
-            </a>
-          </div>
+          <a
+            href="tel:+84378053305"
+            className="inline-flex items-center gap-2 text-[13.5px] text-[#4B5565] hover:text-[#111827] transition-colors"
+          >
+            <PhoneIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />
+            <span>0378053305</span>
+          </a>
+          <a
+            href="mailto:contact@aqptech.vn"
+            className="inline-flex items-center gap-2 text-[13.5px] text-[#4B5565] hover:text-[#111827] transition-colors"
+          >
+            <MailIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />
+            <span>contact@aqptech.vn</span>
+          </a>
+          <a
+            href="https://aqptech.vn/about"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-[13.5px] text-[#4B5565] hover:text-[#111827] transition-colors"
+          >
+            <GlobeIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />
+            <span>aqptech.vn</span>
+          </a>
         </div>
 
         {/* Col 2: Navigation Links */}
@@ -165,33 +165,41 @@ export function Footer() {
         </div>
 
         {/* Col 3 on Mobile & XL Desktop */}
-        <div className="block md:hidden xl:block xl:col-span-2 space-y-3 shrink-0 text-left pt-2 xl:pt-0">
+        <div className="block md:hidden xl:block xl:col-span-2 space-y-2.5 shrink-0 text-left pt-2 xl:pt-0">
           <h4 className="text-[14px] font-medium text-[#111827]">
             {t.footer.followUs}
           </h4>
-          <div className="flex items-center gap-2">
-            <a
-              href="#"
-              aria-label="Instagram"
-              className="w-10 h-10 rounded-[10px] bg-[#F5F7FA] hover:bg-[#ECEFF4] border border-slate-900/[0.08] text-[#4B5565] hover:text-[#111827] flex items-center justify-center transition-colors shrink-0"
-            >
-              <InstagramIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="#"
-              aria-label="X Twitter"
-              className="w-10 h-10 rounded-[10px] bg-[#F5F7FA] hover:bg-[#ECEFF4] border border-slate-900/[0.08] text-[#4B5565] hover:text-[#111827] flex items-center justify-center transition-colors shrink-0"
-            >
-              <TwitterIcon className="w-4 h-4" />
-            </a>
-            <a
-              href="#"
-              aria-label="TikTok"
-              className="w-10 h-10 rounded-[10px] bg-[#F5F7FA] hover:bg-[#ECEFF4] border border-slate-900/[0.08] text-[#4B5565] hover:text-[#111827] flex items-center justify-center transition-colors shrink-0"
-            >
-              <TikTokIcon className="w-4 h-4" />
-            </a>
-          </div>
+          <ul className="space-y-2 text-[13.5px] text-[#4B5565]">
+            <li>
+              <a
+                href="tel:+84378053305"
+                className="inline-flex items-center gap-2 hover:text-[#111827] transition-colors"
+              >
+                <PhoneIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />
+                <span>0378053305</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:contact@aqptech.vn"
+                className="inline-flex items-center gap-2 hover:text-[#111827] transition-colors break-all"
+              >
+                <MailIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />
+                <span>contact@aqptech.vn</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://aqptech.vn/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#111827] transition-colors"
+              >
+                <GlobeIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />
+                <span>aqptech.vn</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 

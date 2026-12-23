@@ -134,7 +134,7 @@ export const legalEn: Record<LegalDocKey, LegalDocumentContent> = {
     contactDesc:
       'Need to submit a data access request, review privacy commitments, or verify compliance for your organization?',
     contactEmailLabel: 'Privacy Contact',
-    contactEmail: 'privacy@commadesk.com',
+    contactEmail: 'contact@aqptech.vn',
     entityLabel: 'Data Controller / Publisher',
     entityValue: 'CommaDesk',
     securityCtaLabel: 'Explore Security & Permissions',
@@ -268,7 +268,7 @@ export const legalEn: Record<LegalDocKey, LegalDocumentContent> = {
     contactDesc:
       'Have questions about business licensing, custom Data Processing Agreements (DPA), or legal terms?',
     contactEmailLabel: 'Legal Contact',
-    contactEmail: 'legal@commadesk.com',
+    contactEmail: 'contact@aqptech.vn',
     entityLabel: 'Service Provider',
     entityValue: 'CommaDesk',
     securityCtaLabel: 'Explore Security & Permissions',

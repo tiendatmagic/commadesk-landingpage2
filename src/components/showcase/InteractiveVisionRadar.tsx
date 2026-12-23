@@ -12,8 +12,8 @@ export function InteractiveVisionRadar({ isVi }: Props) {
   const [activeTab, setActiveTab] = useState<'anpr' | 'radar'>('anpr');
 
   const tabs = [
-    { id: 'anpr' as const, label: isVi ? 'Nhật ký biển số ANPR' : 'ANPR plate log' },
-    { id: 'radar' as const, label: isVi ? 'Bản đồ vùng quét' : 'Spatial radar' },
+    { id: 'anpr' as const, label: isVi ? 'Nhật ký biển số xe' : 'Vehicle plate log' },
+    { id: 'radar' as const, label: isVi ? 'Bản đồ vùng quét' : 'Coverage map' },
   ];
 
   const plateLogs = [
@@ -49,31 +49,32 @@ export function InteractiveVisionRadar({ isVi }: Props) {
 
   return (
     <ShowcaseCard
-      title={isVi ? 'Nhận diện biển số ANPR & Giám sát Camera' : 'ANPR Plate Recognition & Camera Grid'}
+      liveIndicator
+      title={isVi ? 'Nhận diện biển số xe & Giám sát Camera' : 'Plate Recognition & Camera Monitoring'}
       headerRight={
         <ShowcaseTabBar tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
       }
     >
       {activeTab === 'anpr' && (
-        <div className="w-full bg-white rounded-xl p-4 sm:p-5 border border-slate-900/[0.08]">
+        <div className="w-full bg-white rounded-2xl p-4 sm:p-5 border border-[#E4E7EC]">
           <div className="space-y-2.5">
             {plateLogs.map((item, idx) => (
               <div
                 key={idx}
-                className="flex flex-wrap items-center justify-between p-3 rounded-xl bg-[#F5F7FA] border border-slate-900/[0.06] gap-3"
+                className="flex flex-wrap items-center justify-between p-3 rounded-xl bg-[#F9FAFB] border border-[#E4E7EC] gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-1 rounded-md bg-white text-[#111827] font-mono tabular-nums font-medium text-[12px] border border-slate-900/[0.12]">
+                  <span className="px-2.5 py-1 rounded-md bg-white text-[#101828] font-mono tabular-nums font-semibold text-[12px] border border-[#D0D5DD]">
                     {item.plate}
                   </span>
                   <div>
-                    <p className="text-[13px] font-medium text-[#111827]">{item.type}</p>
-                    <p className="font-mono tabular-nums text-[12px] text-[#6B7487]">
+                    <p className="text-[13px] font-medium text-[#101828]">{item.type}</p>
+                    <p className="font-mono tabular-nums text-[12px] text-[#667085]">
                       {item.gate} · {item.time}
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#16A34A]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11.5px] font-medium text-emerald-700">
                   <CheckIcon className="w-3.5 h-3.5" />
                   <span>{item.status}</span>
                 </span>
@@ -96,7 +97,7 @@ export function InteractiveVisionRadar({ isVi }: Props) {
               className="absolute inset-0 rounded-full origin-center animate-spin"
               style={{
                 animationDuration: '6s',
-                background: 'conic-gradient(from 0deg, transparent 0deg 315deg, rgba(255, 77, 56, 0.16) 360deg)',
+                background: 'conic-gradient(from 0deg, transparent 0deg 315deg, rgba(255, 77, 56, 0.18) 360deg)',
               }}
             />
 

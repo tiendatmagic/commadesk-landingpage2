@@ -10,72 +10,53 @@ export function useScrollReveal() {
 
     if (!revealElements.length) return;
 
+    const revealEl = (el: HTMLElement) => {
+      if (!el.classList.contains('is-revealed')) {
+        el.classList.add('is-revealed');
+        el.querySelectorAll('.text-blur-wipe').forEach((w) =>
+          w.classList.add('is-revealed')
+        );
+      }
+    };
+
     if (!('IntersectionObserver' in window)) {
-      revealElements.forEach((el) => el.classList.add('is-revealed'));
+      revealElements.forEach(revealEl);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const target = entry.target as HTMLElement;
-          if (entry.isIntersecting) {
-            target.classList.add('is-revealed');
-            const childWipes = target.querySelectorAll('.text-blur-wipe');
-            childWipes.forEach((w) => w.classList.add('is-revealed'));
-          } else {
-            if (entry.boundingClientRect.top > window.innerHeight) {
-              target.classList.remove('is-revealed');
-              const childWipes = target.querySelectorAll('.text-blur-wipe');
-              childWipes.forEach((w) => w.classList.remove('is-revealed'));
-            }
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
-      }
-    );
-
-    revealElements.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top >= 0 && rect.bottom <= window.innerHeight * 0.75) {
-        el.classList.add('is-revealed');
-        const childWipes = el.querySelectorAll('.text-blur-wipe');
-        childWipes.forEach((w) => w.classList.add('is-revealed'));
-      } else {
-        el.classList.remove('is-revealed');
-      }
-      observer.observe(el);
-    });
-
-    const handleScroll = () => {
+    const checkViewport = () => {
       revealElements.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.85 && rect.bottom >= 0) {
-          if (!el.classList.contains('is-revealed')) {
-            el.classList.add('is-revealed');
-            el.querySelectorAll('.text-blur-wipe').forEach((w) =>
-              w.classList.add('is-revealed')
-            );
-          }
-        } else if (rect.top > window.innerHeight) {
-          if (el.classList.contains('is-revealed')) {
-            el.classList.remove('is-revealed');
-            el.querySelectorAll('.text-blur-wipe').forEach((w) =>
-              w.classList.remove('is-revealed')
-            );
-          }
+        if (rect.top <= window.innerHeight * 0.92 && rect.bottom >= -50) {
+          revealEl(el);
         }
       });
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    checkViewport();
+    const timeoutId = window.setTimeout(checkViewport, 120);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealEl(entry.target as HTMLElement);
+          }
+        });
+      },
+      {
+        threshold: 0.06,
+        rootMargin: '40px 0px -20px 0px',
+      }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+    window.addEventListener('scroll', checkViewport, { passive: true });
 
     return () => {
+      window.clearTimeout(timeoutId);
       observer.disconnect();
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', checkViewport);
     };
   }, []);
 }

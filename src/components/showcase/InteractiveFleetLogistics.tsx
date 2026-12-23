@@ -20,7 +20,7 @@ export function InteractiveFleetLogistics({ isVi }: InteractiveFleetLogisticsPro
     },
     {
       id: 'inventory' as const,
-      label: isVi ? 'Kho SKU' : 'SKU stock',
+      label: isVi ? 'Tồn kho hàng hóa' : 'Warehouse stock',
       icon: <BoxIcon className="w-3.5 h-3.5" />,
     },
   ];
@@ -66,6 +66,7 @@ export function InteractiveFleetLogistics({ isVi }: InteractiveFleetLogisticsPro
 
   return (
     <ShowcaseCard
+      liveIndicator
       title={isVi ? 'Điều phối đội xe GPS & Kho vận' : 'Fleet Dispatch & GPS Tracking'}
       headerRight={
         <ShowcaseTabBar tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />

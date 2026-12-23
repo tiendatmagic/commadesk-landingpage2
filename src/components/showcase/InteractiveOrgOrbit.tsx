@@ -18,35 +18,48 @@ export function InteractiveOrgOrbit({ isVi }: Props) {
   ];
 
   const shiftStats = {
-    morning: { rate: '98.6%', count: '1,420 active', gps: 'Hanoi HQ Geofence' },
-    night: { rate: '99.4%', count: '380 active', gps: '24/7 Security & Ops' },
-    remote: { rate: '100%', count: '650 active', gps: 'Verified GPS & Face ID' },
+    morning: {
+      rate: '98.6%',
+      count: isVi ? '1.420 nhân sự' : '1,420 staff',
+      gps: isVi ? 'Trụ sở chính Hà Nội' : 'Hanoi HQ',
+    },
+    night: {
+      rate: '99.4%',
+      count: isVi ? '380 nhân sự' : '380 staff',
+      gps: isVi ? 'Trực vận hành 24/7' : '24/7 Operations',
+    },
+    remote: {
+      rate: '100%',
+      count: isVi ? '650 nhân sự' : '650 staff',
+      gps: isVi ? 'Xác thực khuôn mặt & GPS' : 'Face & GPS verified',
+    },
   };
 
   return (
     <ShowcaseCard
-      title={isVi ? 'Sơ đồ tổ chức & Chấm công đa ca' : 'Org Hierarchy & Biometric Shifts'}
+      liveIndicator
+      title={isVi ? 'Sơ đồ tổ chức & Chấm công đa ca' : 'Org Hierarchy & Shift Attendance'}
       headerRight={
         <ShowcaseTabBar tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
       }
     >
       {activeTab === 'orbit' && (
-        <div className="flex flex-col items-center justify-center relative min-h-[340px] sm:min-h-[380px] bg-white rounded-xl border border-slate-900/[0.08] p-4 sm:p-6 overflow-hidden">
-          <div className="absolute w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] rounded-full border border-dashed border-slate-200 pointer-events-none" />
-          <div className="absolute w-[190px] h-[190px] sm:w-[240px] sm:h-[240px] rounded-full border border-dashed border-slate-200 pointer-events-none" />
+        <div className="flex flex-col items-center justify-center relative min-h-[340px] sm:min-h-[380px] bg-white rounded-2xl border border-[#E4E7EC] p-4 sm:p-6 overflow-hidden">
+          <div className="absolute w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] rounded-full border border-dashed border-[#E4E7EC] pointer-events-none" />
+          <div className="absolute w-[190px] h-[190px] sm:w-[240px] sm:h-[240px] rounded-full border border-dashed border-[#E4E7EC] pointer-events-none" />
 
           <OrgOrbitRaysGraphic />
 
           {/* Central Hub Node */}
           <div className="relative z-10 flex flex-col items-center">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-slate-900/[0.12] shadow-[0_8px_24px_rgba(17,24,39,0.06)] flex flex-col items-center justify-center p-2 text-center">
-              <div className="w-8 h-8 rounded-lg bg-[#111827] text-white flex items-center justify-center mb-1">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[#FF4D38]/25 shadow-[0_8px_24px_rgba(16,24,40,0.06)] flex flex-col items-center justify-center p-2 text-center">
+              <div className="w-8 h-8 rounded-xl bg-[#FFF1F0] text-[#FF4D38] flex items-center justify-center mb-1">
                 <LandmarkIcon className="w-4 h-4" />
               </div>
-              <span className="text-[11px] font-semibold text-[#111827] leading-tight">
+              <span className="text-[11px] font-semibold text-[#101828] leading-tight">
                 {isVi ? 'Ban điều hành' : 'Executive board'}
               </span>
-              <span className="font-mono text-[10px] text-[#6B7487]">
+              <span className="text-[10px] text-[#667085]">
                 {isVi ? 'Trụ sở chính' : 'Headquarters'}
               </span>
             </div>
@@ -59,35 +72,35 @@ export function InteractiveOrgOrbit({ isVi }: Props) {
               lead: isVi ? 'Nguyễn Văn Minh' : 'Minh Nguyen',
               avatar: '/avatars/elena_rostova_hd.webp',
               pos: 'top-3 sm:top-6 right-3 sm:right-8',
-              badge: 'Sprint 14',
+              badge: isVi ? '14 dự án' : '14 projects',
             },
             {
               role: isVi ? 'Khối Vận hành' : 'Operations',
               lead: isVi ? 'Trần Quốc Huy' : 'Huy Tran',
               avatar: '/avatars/james_carter_hd.webp',
               pos: 'top-3 sm:top-6 left-3 sm:left-8',
-              badge: 'SLA active',
+              badge: isVi ? 'Đang vận hành' : 'Active ops',
             },
             {
               role: isVi ? 'Khối Nhân sự' : 'People Ops',
               lead: isVi ? 'Phạm Thu Lan' : 'Lan Pham',
               avatar: '/avatars/david_chen_hd.webp',
               pos: 'bottom-3 sm:bottom-6 left-3 sm:left-8',
-              badge: '1,420 staff',
+              badge: isVi ? '1.420 nhân sự' : '1,420 staff',
             },
             {
-              role: isVi ? 'Khối Dự án' : 'PMO Office',
+              role: isVi ? 'Khối Dự án' : 'Project Office',
               lead: isVi ? 'Lê Minh Thảo' : 'Thao Le',
               avatar: '/avatars/sophia_lin_hd.webp',
               pos: 'bottom-3 sm:bottom-6 right-3 sm:right-8',
-              badge: '18 active',
+              badge: isVi ? '18 đang chạy' : '18 running',
             },
           ].map((node, i) => (
             <div
               key={i}
-              className={`absolute ${node.pos} z-10 flex items-center gap-2 p-1.5 pr-3 rounded-xl bg-white border border-slate-900/[0.08] shadow-[0_2px_8px_rgba(17,24,39,0.05)]`}
+              className={`absolute ${node.pos} z-10 flex items-center gap-2 p-1.5 pr-3 rounded-xl bg-white border border-[#E4E7EC] shadow-[0_2px_8px_rgba(16,24,40,0.05)]`}
             >
-              <div className="w-8 h-8 rounded-lg overflow-hidden border border-slate-900/[0.06] shrink-0 bg-[#F5F7FA]">
+              <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAECF0] shrink-0 bg-[#F9FAFB]">
                 <img
                   src={node.avatar}
                   alt={node.lead}
@@ -96,10 +109,10 @@ export function InteractiveOrgOrbit({ isVi }: Props) {
                 />
               </div>
               <div>
-                <p className="text-[12px] font-medium text-[#111827] leading-tight">{node.role}</p>
+                <p className="text-[12px] font-semibold text-[#101828] leading-tight">{node.role}</p>
                 <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="text-[11px] text-[#6B7487]">{node.lead}</span>
-                  <span className="font-mono tabular-nums text-[10px] text-[#4B5565] bg-[#F5F7FA] px-1.5 py-0.5 rounded">
+                  <span className="text-[11px] text-[#667085]">{node.lead}</span>
+                  <span className="tabular-nums text-[10px] font-medium text-[#667085] bg-[#F2F4F7] px-1.5 py-0.5 rounded">
                     {node.badge}
                   </span>
                 </div>
@@ -110,12 +123,12 @@ export function InteractiveOrgOrbit({ isVi }: Props) {
       )}
 
       {activeTab === 'attendance' && (
-        <div className="w-full max-w-2xl mx-auto p-5 sm:p-6 rounded-xl bg-white border border-slate-900/[0.08] space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-900/[0.06]">
-            <span className="text-[13px] font-semibold text-[#111827]">
-              {isVi ? 'Chấm công sinh trắc học & GPS' : 'Biometric & GPS shift check-in'}
+        <div className="w-full max-w-2xl mx-auto p-5 sm:p-6 rounded-2xl bg-white border border-[#E4E7EC] space-y-4">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EAECF0]">
+            <span className="text-[13px] font-semibold text-[#101828]">
+              {isVi ? 'Chấm công khuôn mặt & định vị GPS' : 'Face & GPS shift check-in'}
             </span>
-            <span className="font-mono text-[12px] text-[#16A34A] font-medium">
+            <span className="text-[12px] text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full font-medium">
               {shiftStats[activeShift].gps}
             </span>
           </div>
