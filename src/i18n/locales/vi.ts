@@ -251,7 +251,8 @@ export const vi: TranslationSchema = {
     columns: {
       products: 'Vận hành & cung ứng',
       workforce: 'Nhân sự & thực thi',
-      comms: 'Truyền thông & thương mại',
+      comms: 'Truyền thông & văn hóa',
+      commerce: 'Thương mại & nền tảng',
       pricing: 'Triển khai & bảo mật',
       resources: 'Tài nguyên',
     },

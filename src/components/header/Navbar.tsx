@@ -31,6 +31,10 @@ export function Navbar() {
   const isSolutionsOpen = activeMenu === "solutions";
   const isResourcesOpen = activeMenu === "resources";
 
+  const isModulesActive = pathname?.startsWith("/products/") ?? false;
+  const isResourcesActive =
+    pathname === "/docs" || pathname === "/release-notes";
+
   const [isMobileModulesOpen, setIsMobileModulesOpen] = useState(false);
   const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
   const [isMobileResourcesOpen, setIsMobileResourcesOpen] = useState(false);
@@ -186,7 +190,7 @@ export function Navbar() {
     {
       title: t.nav.resourcesList.api,
       desc: t.nav.resourcesList.apiDesc,
-      href: "/docs",
+      href: "/#integrations",
       iconName: "Code2",
     },
     {
@@ -250,13 +254,19 @@ export function Navbar() {
                 type="button"
                 onClick={() => handleMenuClick("modules")}
                 aria-expanded={isModulesOpen}
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap ${
-                  isModulesOpen
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                  isModulesOpen || isModulesActive
                     ? "bg-slate-100/90 text-gray-950 font-semibold"
                     : "hover:text-gray-950 hover:bg-slate-100/70"
                 }`}
               >
                 <span>{t.nav.modules}</span>
+                {isModulesActive && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[#FF4D38]"
+                  />
+                )}
                 <ChevronDownIcon
                   className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${
                     isModulesOpen ? "rotate-180 text-gray-950" : ""
@@ -426,13 +436,19 @@ export function Navbar() {
                 type="button"
                 onClick={() => handleMenuClick("resources")}
                 aria-expanded={isResourcesOpen}
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap ${
-                  isResourcesOpen
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                  isResourcesOpen || isResourcesActive
                     ? "bg-slate-100/90 text-gray-950 font-semibold"
                     : "hover:text-gray-950 hover:bg-slate-100/70"
                 }`}
               >
                 <span>{t.nav.resources}</span>
+                {isResourcesActive && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[#FF4D38]"
+                  />
+                )}
                 <ChevronDownIcon
                   className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${
                     isResourcesOpen ? "rotate-180 text-gray-950" : ""

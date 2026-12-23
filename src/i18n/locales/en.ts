@@ -250,7 +250,8 @@ export const en = {
     columns: {
       products: 'Operations & supply',
       workforce: 'Workforce & execution',
-      comms: 'Comms & commerce',
+      comms: 'Comms & culture',
+      commerce: 'Commerce & platform',
       pricing: 'Deployment & trust',
       resources: 'Resources',
     },

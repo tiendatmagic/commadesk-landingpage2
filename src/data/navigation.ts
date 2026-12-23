@@ -43,7 +43,7 @@ export const FOOTER_LINKS = {
   resources: [
     { label: 'Feature Handbook', labelVi: 'Cẩm nang tính năng nghiệp vụ', labelEn: 'Feature Handbook', href: '/docs' },
     { label: "What's New & Updates", labelVi: 'Nhật ký cập nhật mới', labelEn: "What's New & Updates", href: '/release-notes' },
-    { label: 'Software Integrations', labelVi: 'Đồng bộ phần mềm sẵn có', labelEn: 'Software Integrations', href: '/docs' },
+    { label: 'Software Integrations', labelVi: 'Đồng bộ phần mềm sẵn có', labelEn: 'Software Integrations', href: '/#integrations' },
     { label: 'Apps & Deployment', labelVi: 'Ứng dụng & Triển khai', labelEn: 'Apps & Deployment', href: '/deployment' },
   ],
   legal: [
