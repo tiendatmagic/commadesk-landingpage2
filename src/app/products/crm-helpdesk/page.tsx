@@ -21,16 +21,16 @@ export default function CRMHelpdeskPage() {
         {
           id: 'crm-pipeline',
           tag: 'Kinh doanh',
-          title: 'Phễu Bán Hàng B2B',
-          description: 'Theo dõi chu trình bán hàng từ cơ hội tiềm năng, báo giá đến dự báo doanh thu.',
+          title: 'Quản Lý Cơ Hội Bán Hàng',
+          description: 'Theo dõi khách hàng tiềm năng, báo giá và doanh thu dự kiến theo từng bước.',
           metricBadge: { label: 'Theo dõi', value: 'Theo từng giai đoạn' },
         },
         {
           id: 'helpdesk-queues',
           tag: 'Hỗ trợ',
-          title: 'Hàng Đợi Ticket & SLA',
-          description: 'Tiếp nhận sự cố, phân công tự động cho kỹ thuật viên và theo dõi đồng hồ cam kết SLA.',
-          metricBadge: { label: 'Kiểm soát', value: 'Cảnh báo hạn SLA' },
+          title: 'Hàng Đợi Yêu Cầu Hỗ Trợ',
+          description: 'Tiếp nhận yêu cầu, giao người phụ trách và nhắc hạn phản hồi tự động.',
+          metricBadge: { label: 'Kiểm soát', value: 'Nhắc hạn phản hồi' },
         },
         {
           id: 'customer-360',
@@ -65,16 +65,16 @@ export default function CRMHelpdeskPage() {
         {
           id: 'crm-pipeline',
           tag: 'Sales',
-          title: 'B2B Sales Pipeline',
-          description: 'Track deals from initial leads and proposals to closure with revenue forecasting.',
+          title: 'Sales Pipeline',
+          description: 'Track leads, proposals, and closed deals with clear revenue forecasts.',
           metricBadge: { label: 'Tracking', value: 'Stage Pipeline' },
         },
         {
           id: 'helpdesk-queues',
-          tag: 'Service Desk',
-          title: 'Ticket Queues & SLA',
-          description: 'Service desk ticket handling with automated routing and SLA countdown timers.',
-          metricBadge: { label: 'Tracking', value: 'SLA Deadlines' },
+          tag: 'Support',
+          title: 'Support Queues & Deadlines',
+          description: 'Route incoming requests automatically and track response time limits.',
+          metricBadge: { label: 'Tracking', value: 'Response Deadlines' },
         },
         {
           id: 'customer-360',
@@ -115,27 +115,27 @@ export default function CRMHelpdeskPage() {
           categoryBadge={isVi ? 'Phân hệ Khách hàng & Hỗ trợ' : 'CRM & Helpdesk Module'}
           title={
             isVi
-              ? ['Chăm sóc khách hàng bài bản', 'Quản lý cơ hội bán hàng B2B']
-              : ['Structured customer support', 'Clear B2B sales pipelines']
+              ? ['Chăm sóc khách hàng bài bản', 'Quản lý cơ hội bán hàng rõ ràng']
+              : ['Structured customer support', 'Clear sales pipelines']
           }
           subtitle={
             isVi
-              ? 'Hợp nhất phễu kinh doanh B2B, hàng đợi ticket hỗ trợ theo SLA và kênh hỗ trợ nhân sự nội bộ trên một nền tảng.'
-              : 'Manage B2B opportunity pipelines, SLA support queues, and internal HR service requests in one workspace.'
+              ? 'Quản lý cơ hội bán hàng, hàng đợi hỗ trợ và yêu cầu nhân sự nội bộ trên một màn hình.'
+              : 'Manage sales deals, customer support queues, and internal HR requests in one place.'
           }
           tags={
             isVi
               ? [
-                  'Phễu bán hàng B2B',
-                  'Hàng đợi Ticket',
-                  'Đồng hồ đếm SLA',
+                  'Cơ hội bán hàng',
+                  'Hàng đợi hỗ trợ',
+                  'Nhắc hạn phản hồi',
                   'Hồ sơ khách hàng 360°',
                   'Tiếp nhận đa kênh',
                 ]
               : [
-                  'B2B Sales Pipeline',
+                  'Sales Pipeline',
                   'Support Queues',
-                  'SLA Countdown',
+                  'Response Timers',
                   'Customer 360°',
                   'Multi-Channel Intake',
                 ]
@@ -145,7 +145,7 @@ export default function CRMHelpdeskPage() {
 
         <SubpageFeaturesGrid
           badge={isVi ? 'Khả năng cốt lõi' : 'Core Capabilities'}
-          title={isVi ? 'Bộ công cụ quản lý khách hàng & Dịch vụ' : 'CRM & Service Desk Capabilities'}
+          title={isVi ? 'Bộ công cụ quản lý khách hàng & Dịch vụ' : 'CRM & Customer Support Capabilities'}
           subtitle={
             isVi
               ? 'Theo dõi xuyên suốt từ cơ hội bán hàng đến tiếp nhận và xử lý yêu cầu hỗ trợ sau bán.'

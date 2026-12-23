@@ -43,7 +43,7 @@ export default function CmsPortalPage() {
           id: 'media-library',
           tag: 'Media',
           title: 'Thư Viện Ảnh & Tài Liệu',
-          description: 'Lưu trữ tập trung hình ảnh sự kiện, video đào tạo và tài liệu truyền thông dùng chung theo phòng ban.',
+          description: 'Lưu trữ ảnh sự kiện, video đào tạo và tài liệu dùng chung theo phòng ban.',
           metricBadge: { label: 'Quản lý', value: 'Kho media tập trung' },
         },
         {
@@ -87,7 +87,7 @@ export default function CmsPortalPage() {
           id: 'media-library',
           tag: 'Assets',
           title: 'Media & Document Library',
-          description: 'Centralized repository for event photos, training videos, and shared company brand files.',
+          description: 'Store event photos, training videos, and shared company files in one place.',
           metricBadge: { label: 'Storage', value: 'Shared Library' },
         },
         {

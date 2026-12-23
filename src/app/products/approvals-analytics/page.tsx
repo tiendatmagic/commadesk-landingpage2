@@ -56,8 +56,8 @@ export default function ApprovalsAnalyticsPage() {
         {
           id: 'sla-escalation',
           tag: 'Nhắc hạn',
-          title: 'Cảnh Báo Hạn Duyệt SLA',
-          description: 'Tự động gửi nhắc nhở và chuyển tiếp lên cấp quản lý khi phiếu đề xuất sắp quá hạn xử lý.',
+          title: 'Cảnh Báo Hạn Duyệt',
+          description: 'Tự động nhắc nhở và chuyển lên cấp trên khi phiếu sắp quá hạn xử lý.',
           metricBadge: { label: 'Chủ động', value: 'Cảnh báo theo hạn' },
         },
       ]
@@ -66,7 +66,7 @@ export default function ApprovalsAnalyticsPage() {
           id: 'unified-approval-inbox',
           tag: 'Inbox',
           title: 'Unified Approval Inbox',
-          description: 'Aggregate pending approvals from all modules: leave requests, inventory vouchers, and document sign-offs.',
+          description: 'Review leave, inventory, and document sign-offs from one inbox.',
           metricBadge: { label: 'Workspace', value: 'Single Inbox' },
         },
         {
@@ -99,9 +99,9 @@ export default function ApprovalsAnalyticsPage() {
         },
         {
           id: 'sla-escalation',
-          tag: 'SLA',
-          title: 'SLA Escalation Alerts',
-          description: 'Send automated reminders and escalate requests when approvals approach their deadline.',
+          tag: 'Reminders',
+          title: 'Deadline Alerts',
+          description: 'Send reminders and notify managers when approvals near their due date.',
           metricBadge: { label: 'Alerts', value: 'Deadline Rules' },
         },
       ];
@@ -130,14 +130,14 @@ export default function ApprovalsAnalyticsPage() {
                   'Ủy quyền vắng mặt',
                   'Dashboard lãnh đạo',
                   'Nghiệm thu công việc',
-                  'Cảnh báo hạn SLA',
+                  'Cảnh báo hạn duyệt',
                 ]
               : [
                   'Unified Inbox',
                   'Absence Delegation',
                   'Executive KPIs',
                   'Milestone Acceptance',
-                  'SLA Deadline Alerts',
+                  'Deadline Alerts',
                 ]
           }
           visualPreview={visualPreview}

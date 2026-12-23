@@ -73,7 +73,7 @@ export default function InventoryAssetsPage() {
           id: 'voucher-approvals',
           tag: 'Vouchers',
           title: 'Voucher Approvals',
-          description: 'Multi-level approval workflow for inbound, outbound, and transfer vouchers with ledger updates.',
+          description: 'Two-step approval for stock-in, stock-out, and transfer vouchers.',
           metricBadge: { label: 'Workflow', value: '2-Step Sign-Off' },
         },
         {

@@ -94,9 +94,10 @@ export function FloatingQuickContact() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className="floating-pill-enter inline-flex items-center gap-2 h-11 px-4 rounded-full bg-white hover:bg-[#F9FAFB] border border-[#E4E7EC] text-[#101828] text-[13.5px] font-medium shadow-[0_10px_28px_rgba(16,24,40,0.12)] transition-[background-color,transform] duration-150 active:scale-[0.97] cursor-pointer"
+        aria-label={t.floatingCta.buttonLabel}
+        className="floating-pill-enter inline-flex items-center justify-center sm:gap-2 w-12 h-12 sm:w-auto sm:h-11 p-0 sm:px-4 rounded-full bg-white hover:bg-[#F9FAFB] border border-[#E4E7EC] text-[#101828] text-[13.5px] font-medium shadow-[0_10px_28px_rgba(16,24,40,0.12)] transition-[background-color,transform] duration-150 active:scale-[0.97] cursor-pointer"
       >
-        <span className="relative w-6 h-6 rounded-full bg-[#FF4D38] text-white flex items-center justify-center shrink-0">
+        <span className="relative w-8 h-8 sm:w-6 sm:h-6 rounded-full bg-[#FF4D38] text-white flex items-center justify-center shrink-0">
           {!open && (
             <span
               aria-hidden="true"
@@ -104,12 +105,12 @@ export function FloatingQuickContact() {
             />
           )}
           {open ? (
-            <CloseIcon className="w-3.5 h-3.5" />
+            <CloseIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
           ) : (
-            <MessageSquareIcon className="w-3.5 h-3.5" />
+            <MessageSquareIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
           )}
         </span>
-        <span>{t.floatingCta.buttonLabel}</span>
+        <span className="hidden sm:inline">{t.floatingCta.buttonLabel}</span>
       </button>
     </div>
   );

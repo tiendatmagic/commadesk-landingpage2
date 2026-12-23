@@ -57,7 +57,7 @@ export default function CommunicationMeetPage() {
           id: 'push-notifications',
           tag: 'Thông báo',
           title: 'Thông Báo Tức Thì',
-          description: 'Nhận thông báo quan trọng trên ứng dụng, nhắc việc tự động và liên kết thông báo qua Zalo, Telegram.',
+          description: 'Nhận nhắc việc ngay trên ứng dụng và liên kết qua Zalo, Telegram.',
           metricBadge: { label: 'Kênh gửi', value: 'App, Zalo, Telegram' },
         },
       ]

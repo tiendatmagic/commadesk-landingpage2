@@ -6,43 +6,72 @@ interface GraphicProps {
 
 export function NetworkConnectingLines() {
   return (
-    <svg
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      strokeWidth="1.8"
-    >
-      {/* Base hairline branches */}
-      <g className="stroke-slate-200">
-        <line x1="50%" y1="48%" x2="35%" y2="48%" />
-        <line x1="35%" y1="48%" x2="25%" y2="24%" />
-        <line x1="35%" y1="48%" x2="14%" y2="48%" />
-        <line x1="35%" y1="48%" x2="25%" y2="74%" />
-
-        <line x1="50%" y1="48%" x2="65%" y2="48%" />
-        <line x1="65%" y1="48%" x2="76%" y2="24%" />
-        <line x1="65%" y1="48%" x2="88%" y2="48%" />
-        <line x1="65%" y1="48%" x2="79%" y2="70%" />
-      </g>
-
-      {/* Flowing signal overlay */}
-      <g
-        className="network-flow-line"
-        stroke="#7C3AED"
-        strokeOpacity="0.45"
-        strokeWidth="2"
-        strokeDasharray="6 14"
-        strokeLinecap="round"
+    <>
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        strokeWidth="1.8"
       >
-        <line x1="50%" y1="48%" x2="35%" y2="48%" />
-        <line x1="35%" y1="48%" x2="25%" y2="24%" />
-        <line x1="35%" y1="48%" x2="14%" y2="48%" />
-        <line x1="35%" y1="48%" x2="25%" y2="74%" />
+        {/* Base hairline branches */}
+        <g className="stroke-slate-200">
+          <line x1="50%" y1="48%" x2="35%" y2="48%" />
+          <line x1="35%" y1="48%" x2="25%" y2="24%" />
+          <line x1="35%" y1="48%" x2="14%" y2="48%" />
+          <line x1="35%" y1="48%" x2="25%" y2="74%" />
 
-        <line x1="50%" y1="48%" x2="65%" y2="48%" />
-        <line x1="65%" y1="48%" x2="76%" y2="24%" />
-        <line x1="65%" y1="48%" x2="88%" y2="48%" />
-        <line x1="65%" y1="48%" x2="79%" y2="70%" />
-      </g>
-    </svg>
+          <line x1="50%" y1="48%" x2="65%" y2="48%" />
+          <line x1="65%" y1="48%" x2="76%" y2="24%" />
+          <line x1="65%" y1="48%" x2="88%" y2="48%" />
+          <line x1="65%" y1="48%" x2="79%" y2="70%" />
+        </g>
+
+        {/* Flowing signal overlay */}
+        <g
+          className="network-flow-line"
+          stroke="#FF4D38"
+          strokeOpacity="0.35"
+          strokeWidth="2"
+          strokeDasharray="6 14"
+          strokeLinecap="round"
+        >
+          <line x1="50%" y1="48%" x2="35%" y2="48%" />
+          <line x1="35%" y1="48%" x2="25%" y2="24%" />
+          <line x1="35%" y1="48%" x2="14%" y2="48%" />
+          <line x1="35%" y1="48%" x2="25%" y2="74%" />
+
+          <line x1="50%" y1="48%" x2="65%" y2="48%" />
+          <line x1="65%" y1="48%" x2="76%" y2="24%" />
+          <line x1="65%" y1="48%" x2="88%" y2="48%" />
+          <line x1="65%" y1="48%" x2="79%" y2="70%" />
+        </g>
+      </svg>
+
+      {/* Orange traveling signal dots (pure SVG, 60fps, zero JS) */}
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      >
+        <circle r="0.65" fill="#FF4D38">
+          <animateMotion dur="3.4s" repeatCount="indefinite" path="M50,48 L35,48 L25,24" />
+        </circle>
+        <circle r="0.65" fill="#FF4D38">
+          <animateMotion dur="3.8s" begin="0.8s" repeatCount="indefinite" path="M50,48 L35,48 L14,48" />
+        </circle>
+        <circle r="0.65" fill="#FF4D38">
+          <animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite" path="M50,48 L35,48 L25,74" />
+        </circle>
+        <circle r="0.65" fill="#FF4D38">
+          <animateMotion dur="3.5s" begin="0.4s" repeatCount="indefinite" path="M50,48 L65,48 L76,24" />
+        </circle>
+        <circle r="0.65" fill="#FF4D38">
+          <animateMotion dur="4.0s" begin="1.1s" repeatCount="indefinite" path="M50,48 L65,48 L88,48" />
+        </circle>
+        <circle r="0.65" fill="#FF4D38">
+          <animateMotion dur="3.7s" begin="1.9s" repeatCount="indefinite" path="M50,48 L65,48 L79,70" />
+        </circle>
+      </svg>
+    </>
   );
 }
 

@@ -35,8 +35,8 @@ export default function ReleaseNotesPage() {
       badge: isVi ? 'Mới nhất' : 'Latest',
       badgeColor: 'bg-emerald-50 text-[#16A34A] border-emerald-200/80',
       summary: {
-        vi: 'Ra mắt 5 phân hệ: Kho hàng & Tài sản, CMS & Cổng nội bộ, Đồng bộ KiotViet POS, Khảo sát eNPS và Phê duyệt tập trung.',
-        en: '5 business modules: Inventory & Assets, CMS & Intranet, KiotViet POS Sync, eNPS Surveys, and Unified Approvals.',
+        vi: 'Ra mắt 5 phân hệ: Kho hàng & Tài sản, Cổng nội bộ, Đồng bộ KiotViet, Khảo sát gắn kết và Phê duyệt tập trung.',
+        en: '5 new modules: Inventory & Assets, Intranet Portal, KiotViet Sync, Team Surveys, and Unified Approvals.',
       },
       highlights: [
         {

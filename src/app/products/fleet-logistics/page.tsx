@@ -29,7 +29,7 @@ export default function FleetLogisticsPage() {
           id: 'driver-pwa',
           tag: 'Tài xế',
           title: 'Ứng Dụng Cho Tài Xế',
-          description: 'Ứng dụng di động giúp tài xế nhận lệnh chuyến, cập nhật lộ trình và chụp ảnh xác nhận giao hàng POD.',
+          description: 'Nhận lệnh chuyến, xem lộ trình và chụp ảnh xác nhận giao hàng trên điện thoại.',
           metricBadge: { label: 'Nền tảng', value: 'Android & iOS' },
         },
         {
@@ -73,7 +73,7 @@ export default function FleetLogisticsPage() {
           id: 'driver-pwa',
           tag: 'Driver',
           title: 'Driver Mobile App',
-          description: 'Mobile app for drivers to accept dispatches, follow routes, and capture proof of delivery (POD).',
+          description: 'Accept trips, follow routes, and snap delivery photos from a phone.',
           metricBadge: { label: 'Platforms', value: 'iOS & Android' },
         },
         {

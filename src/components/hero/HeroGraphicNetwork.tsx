@@ -15,6 +15,16 @@ export function HeroGraphicNetwork() {
       {/* Connecting Lines SVG */}
       <NetworkConnectingLines />
 
+      {/* Subtle Counter-Rotating Dashed Rings Behind Hub */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[210px] h-[210px] sm:w-[270px] sm:h-[270px] rounded-full border border-dashed border-slate-300/65 animate-orbit-slow"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[290px] h-[290px] sm:w-[370px] sm:h-[370px] rounded-full border border-dashed border-slate-200/70 animate-orbit-reverse-slow"
+      />
+
       {/* Quiet Junction Dots */}
       <div className="absolute top-[24%] left-[25%] -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-slate-300 ring-4 ring-white" />
       <div className="absolute top-[74%] left-[25%] -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-slate-300 ring-4 ring-white" />

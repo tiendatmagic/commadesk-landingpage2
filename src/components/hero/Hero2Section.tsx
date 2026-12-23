@@ -16,6 +16,16 @@ export function Hero2Section() {
       {/* 8 Orbiting Avatars Dual Wheel */}
       <HeroDualOrbit />
 
+      {/* Subtle Counter-Rotating Dashed Rings Behind Center Copy */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] lg:w-[540px] lg:h-[540px] rounded-full border border-dashed border-slate-200/80 animate-orbit-slow"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] lg:w-[420px] lg:h-[420px] rounded-full border border-dashed border-slate-200/60 animate-orbit-reverse-slow"
+      />
+
       {/* Center Content */}
       <div className="relative z-20 max-w-[440px] xl:max-w-[540px] mx-auto px-2 sm:px-4">
         <p className="text-[13px] font-medium text-[#667085] mb-2">

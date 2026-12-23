@@ -34,23 +34,23 @@ export default function SurveysFeedbackPage() {
         },
         {
           id: 'enps-analytics',
-          tag: 'Chỉ số eNPS',
-          title: 'Thống Kê Chỉ Số eNPS',
-          description: 'Đo lường mức độ gắn kết, tổng hợp tỷ lệ tham gia và phản hồi theo từng phòng ban.',
+          tag: 'Gắn kết',
+          title: 'Đo Lường Mức Độ Gắn Kết',
+          description: 'Theo dõi tỷ lệ tham gia và mức độ hài lòng nhân viên theo từng phòng ban.',
           metricBadge: { label: 'Thống kê', value: 'Theo phòng ban' },
         },
         {
           id: 'confidential-mailbox',
           tag: 'Hộp thư bảo mật',
           title: 'Hòm Thư Góp Ý Lãnh Đạo',
-          description: 'Kênh tiếp nhận tâm tư nhân viên với tùy chọn gửi ẩn danh để bảo vệ người đóng góp ý kiến.',
+          description: 'Tiếp nhận ý kiến nhân viên với tùy chọn ẩn danh để bảo vệ người gửi.',
           metricBadge: { label: 'Chế độ', value: 'Ẩn danh tùy chọn' },
         },
         {
           id: 'sla-response-tracking',
-          tag: 'Cam kết SLA',
+          tag: 'Nhắc hạn',
           title: 'Theo Dõi Tiến Độ Phản Hồi',
-          description: 'Cấp mã tra cứu riêng cho người gửi để theo dõi trạng thái xử lý và thời hạn phản hồi.',
+          description: 'Cấp mã tra cứu riêng để theo dõi trạng thái xử lý và thời hạn trả lời.',
           metricBadge: { label: 'Thời hạn', value: 'Mục tiêu 48h' },
         },
         {
@@ -78,23 +78,23 @@ export default function SurveysFeedbackPage() {
         },
         {
           id: 'enps-analytics',
-          tag: 'eNPS',
-          title: 'eNPS Engagement Reports',
-          description: 'Track employee sentiment scores and response rates segmented by department.',
+          tag: 'Engagement',
+          title: 'Team Engagement Reports',
+          description: 'Track staff satisfaction scores and response rates by department.',
           metricBadge: { label: 'Metrics', value: 'By Department' },
         },
         {
           id: 'confidential-mailbox',
           tag: 'Confidential',
           title: 'Direct Leadership Mailbox',
-          description: 'Provide a dedicated channel for staff to share suggestions with optional anonymity.',
+          description: 'Share suggestions with leadership with optional anonymity.',
           metricBadge: { label: 'Privacy', value: 'Optional Anonymity' },
         },
         {
           id: 'sla-response-tracking',
-          tag: 'SLA',
-          title: '48h Resolution Tracking',
-          description: 'Give contributors a private lookup code to follow response progress against SLA targets.',
+          tag: 'Follow-up',
+          title: '48h Response Tracking',
+          description: 'Track response status using a private lookup code against a 48h goal.',
           metricBadge: { label: 'Window', value: '48h Target' },
         },
         {
@@ -120,24 +120,24 @@ export default function SurveysFeedbackPage() {
           }
           subtitle={
             isVi
-              ? 'Tạo khảo sát nội bộ, theo dõi chỉ số eNPS theo phòng ban và tiếp nhận góp ý bảo mật gửi tới lãnh đạo.'
-              : 'Internal pulse surveys, department eNPS reporting, and a confidential feedback mailbox for leadership.'
+              ? 'Tạo khảo sát nội bộ, đo mức độ gắn kết theo phòng ban và nhận góp ý ẩn danh.'
+              : 'Internal pulse surveys, team engagement reports, and an anonymous leadership mailbox.'
           }
           tags={
             isVi
               ? [
                   'Tạo khảo sát nội bộ',
                   'Phê duyệt nội dung',
-                  'Chỉ số eNPS',
+                  'Đo mức độ gắn kết',
                   'Hộp thư góp ý ẩn danh',
                   'Theo dõi phản hồi 48h',
                 ]
               : [
                   'Survey Builder',
                   'Editorial Approval',
-                  'eNPS Reporting',
+                  'Engagement Reports',
                   'Anonymous Mailbox',
-                  '48h SLA Tracking',
+                  '48h Tracking',
                 ]
           }
           visualPreview={visualPreview}

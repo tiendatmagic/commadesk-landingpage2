@@ -89,7 +89,7 @@ export default function HrWorkforcePage() {
           tag: "Attendance",
           title: "Multi-Shift Clock-In",
           description:
-            "Support rotating, split, and night shifts with facial Kiosk check-in and mobile GPS geofencing.",
+            "Support rotating, split, and night shifts with face check-in and mobile GPS.",
           metricBadge: { label: "Methods", value: "Face & GPS" },
         },
         {
@@ -97,7 +97,7 @@ export default function HrWorkforcePage() {
           tag: "Approvals",
           title: "Leave & Overtime Routing",
           description:
-            "Route leave, business trip, and overtime requests through managers with statutory limit checks.",
+            "Route leave, trip, and overtime requests through managers with clear rules.",
           metricBadge: { label: "Routing", value: "2–3 Step Flow" },
         },
         {

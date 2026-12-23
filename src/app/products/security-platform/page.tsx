@@ -63,7 +63,7 @@ export default function SecurityPlatformPage() {
           tag: 'Triển khai',
           title: 'Lựa Chọn Đám Mây Hoặc Máy Chủ Riêng',
           description:
-            'Linh hoạt sử dụng trực tuyến trên đám mây hoặc cài đặt trên máy chủ nội bộ của doanh nghiệp cùng ứng dụng Máy tính và Di động.',
+            'Dùng trên đám mây hoặc máy chủ nội bộ, đầy đủ bản Web, Máy tính và Di động.',
           metricBadge: { label: 'Tùy chọn', value: 'Cloud & Máy chủ riêng' },
         },
       ]
@@ -73,7 +73,7 @@ export default function SecurityPlatformPage() {
           tag: 'Access Control',
           title: 'Role & Unit-Based Permissions',
           description:
-            'Control access across companies, branches, departments, and individual roles. Define view, edit, and approval scopes matched to your reporting structure.',
+            'Set view, edit, and approval access by branch, department, and role.',
           metricBadge: { label: 'Model', value: 'Role & Unit Scoped' },
         },
         {
@@ -113,7 +113,7 @@ export default function SecurityPlatformPage() {
           tag: 'Deployment',
           title: 'Cloud or On-Premises Hosting',
           description:
-            'Run on CommaDesk Cloud or deploy on your private company server with full Web, Desktop, and Mobile support.',
+            'Use CommaDesk Cloud or your private server on Web, Desktop, and Mobile.',
           metricBadge: { label: 'Options', value: 'Cloud & On-Prem' },
         },
       ];

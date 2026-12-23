@@ -48,10 +48,10 @@ export default function WorkManagementPage() {
         },
         {
           id: 'sprints',
-          tag: 'Agile',
-          title: 'Quản Lý Sprint',
-          description: 'Theo dõi biểu đồ Burndown, cân bằng khối lượng công việc và tiến độ bàn giao theo chu kỳ.',
-          metricBadge: { label: 'Chu kỳ', value: 'Quản lý theo Sprint' },
+          tag: 'Chu kỳ',
+          title: 'Lập Kế Hoạch Theo Tuần',
+          description: 'Cân bằng khối lượng công việc và theo dõi tiến độ bàn giao theo từng đợt.',
+          metricBadge: { label: 'Chu kỳ', value: 'Theo từng đợt' },
         },
         {
           id: 'acceptance-budget',
@@ -92,10 +92,10 @@ export default function WorkManagementPage() {
         },
         {
           id: 'sprints',
-          tag: 'Agile',
-          title: 'Sprint Planning',
-          description: 'Balance team workload with Burndown charts and sprint completion tracking.',
-          metricBadge: { label: 'Cadence', value: 'Sprint Tracking' },
+          tag: 'Cycles',
+          title: 'Work Cycle Planning',
+          description: 'Balance team workload and track delivery progress each week.',
+          metricBadge: { label: 'Cadence', value: 'Cycle Tracking' },
         },
         {
           id: 'acceptance-budget',

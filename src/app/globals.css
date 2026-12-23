@@ -691,6 +691,39 @@
   animation: eqBounce 0.9s ease-in-out infinite;
 }
 
+@keyframes orbitReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-reverse-slow {
+  animation: orbitReverseSlow 70s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
 @keyframes suiteProgress {
   from {
     transform: scaleX(0);
@@ -762,7 +795,9 @@
   .bar-fill-in,
   .row-slide-in,
   .eq-bar,
-  .subpage-hero-enter {
+  .subpage-hero-enter,
+  .animate-orbit-reverse-slow,
+  .marquee-track {
     animation: none !important;
   }
 
