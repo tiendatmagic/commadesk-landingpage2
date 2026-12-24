@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TextBlurWipe } from '@/components/ui/TextBlurWipe';
 import { ArrowRightIcon } from '@/components/ui/UIIcons';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 export interface SubpageFeatureItem {
   id: string;
@@ -30,6 +31,36 @@ export function SubpageFeaturesGrid({
   features,
 }: SubpageFeaturesGridProps) {
   const [activeId, setActiveId] = useState<string>(features[0]?.id ?? '');
+
+  // Scroll-Spy: tự động highlight mục lục sticky bên trái theo vị trí cuộn
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined' || features.length === 0) return;
+
+    const elements = features
+      .map((item) => document.getElementById(`feature-${item.id}`))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          const id = visible[0].target.id.replace(/^feature-/, '');
+          setActiveId(id);
+        }
+      },
+      {
+        rootMargin: '-28% 0px -45% 0px',
+        threshold: [0.1, 0.35, 0.65],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [features]);
 
   const handleJump = (id: string) => {
     setActiveId(id);
@@ -60,7 +91,7 @@ export function SubpageFeaturesGrid({
             {subtitle}
           </p>
 
-          {/* Clickable Feature Index */}
+          {/* Clickable Scroll-Spy Feature Index */}
           <nav className="hidden lg:block mt-8 pt-6 border-t border-[#E4E7EC] space-y-1">
             {features.map((item, idx) => {
               const isActive = activeId === item.id;
@@ -69,15 +100,21 @@ export function SubpageFeaturesGrid({
                   key={item.id}
                   type="button"
                   onClick={() => handleJump(item.id)}
-                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left cursor-pointer transition-colors ${
+                  className={`relative w-full flex items-center justify-between gap-3 pl-4 pr-3 py-2.5 rounded-xl text-left cursor-pointer transition-[background-color,color,transform] duration-200 ${
                     isActive
-                      ? 'bg-[#FFF5F3] text-[#111827] font-semibold'
+                      ? 'bg-[#FFF5F3] text-[#111827] font-semibold translate-x-0.5'
                       : 'text-[#4B5565] hover:bg-[#F9FAFB] hover:text-[#111827]'
                   }`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#FF4D38] transition-opacity duration-200 ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
                   <span className="flex items-center gap-3 min-w-0">
                     <span
-                      className={`font-mono tabular-nums text-[12px] font-medium shrink-0 ${
+                      className={`font-mono tabular-nums text-[12px] font-medium shrink-0 transition-colors ${
                         isActive ? 'text-[#FF4D38]' : 'text-[#98A2B3]'
                       }`}
                     >
@@ -85,7 +122,11 @@ export function SubpageFeaturesGrid({
                     </span>
                     <span className="text-[14px] truncate">{item.title}</span>
                   </span>
-                  {isActive && <ArrowRightIcon className="w-3.5 h-3.5 text-[#FF4D38] shrink-0" />}
+                  <ArrowRightIcon
+                    className={`w-3.5 h-3.5 text-[#FF4D38] shrink-0 transition-[opacity,transform] duration-200 ${
+                      isActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-1'
+                    }`}
+                  />
                 </button>
               );
             })}
@@ -103,17 +144,25 @@ export function SubpageFeaturesGrid({
                 style={{ transitionDelay: `${Math.min(idx * 55, 260)}ms` }}
                 className="scroll-fade-up border-b border-[#E4E7EC]"
               >
-                <div
+                <SpotlightCard
                   onMouseEnter={() => setActiveId(item.id)}
-                  className={`group py-7 sm:py-9 px-3 sm:px-6 -mx-3 sm:-mx-6 rounded-2xl transition-colors duration-200 flex flex-col sm:flex-row sm:items-start justify-between gap-5 ${
-                    isActive ? 'bg-[#F9FAFB]' : 'hover:bg-[#F9FAFB]/70'
+                  className={`group relative py-7 sm:py-9 pl-5 sm:pl-7 pr-3 sm:pr-6 -mx-3 sm:-mx-6 rounded-2xl transition-[background-color,box-shadow] duration-250 flex flex-col sm:flex-row sm:items-start justify-between gap-5 ${
+                    isActive
+                      ? 'bg-[#F9FAFB]'
+                      : 'hover:bg-[#F9FAFB]/70'
                   }`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-1.5 top-5 bottom-5 w-[3px] rounded-full bg-[#FF4D38] transition-opacity duration-200 ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
                   <div className="flex items-start gap-4 sm:gap-5 min-w-0 flex-1">
                     <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono tabular-nums text-[13px] font-semibold shrink-0 transition-colors duration-200 ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono tabular-nums text-[13px] font-semibold shrink-0 transition-[background-color,color,transform,box-shadow] duration-250 ${
                         isActive
-                          ? 'bg-[#FF4D38] text-white'
+                          ? 'bg-[#FF4D38] text-white scale-105 shadow-[0_6px_16px_rgba(255,77,56,0.28)]'
                           : 'bg-[#FFF5F3] text-[#FF4D38]'
                       }`}
                     >
@@ -138,12 +187,12 @@ export function SubpageFeaturesGrid({
                       <span className="block text-[11.5px] text-[#6B7280]">
                         {item.metricBadge.label}
                       </span>
-                      <span className="inline-block mt-1 px-3 py-1 rounded-full bg-white border border-[#E4E7EC] font-mono tabular-nums text-[12px] font-medium text-[#111827]">
+                      <span className="inline-block mt-1 px-3 py-1 rounded-full bg-white border border-[#E4E7EC] font-mono tabular-nums text-[12px] font-medium text-[#111827] shadow-[0_1px_3px_rgba(16,24,40,0.04)]">
                         {item.metricBadge.value}
                       </span>
                     </div>
                   )}
-                </div>
+                </SpotlightCard>
               </div>
             );
           })}

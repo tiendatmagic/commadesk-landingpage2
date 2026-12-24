@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/UIIcons';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { SuiteSimplePreview } from './SuiteSimplePreview';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 const AUTO_ROTATE_MS = 6000;
 
@@ -118,7 +119,7 @@ export function InteractiveSuiteSection() {
         </div>
 
         {/* Single Clean Two-Column Panel */}
-        <div className="scroll-scale-up rounded-2xl sm:rounded-3xl bg-[#F9FAFB] border border-[#E4E7EC] p-5 sm:p-8 lg:p-10">
+        <SpotlightCard className="scroll-scale-up rounded-2xl sm:rounded-3xl bg-[#F9FAFB] border border-[#E4E7EC] p-5 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left: Clear Explanation in 3 Seconds */}
             <div key={`info-${activeTab.id}`} className="suite-panel-enter lg:col-span-5 min-w-0">
@@ -158,7 +159,7 @@ export function InteractiveSuiteSection() {
               <div className="mt-7 flex items-center gap-2.5">
                 <Link
                   href={activeTab.href}
-                  className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#FF4D38] hover:bg-[#E03E2A] text-white text-[14px] font-medium shadow-[0_4px_12px_rgba(255,77,56,0.22)] transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98]"
+                  className="btn-shimmer group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#FF4D38] hover:bg-[#E03E2A] text-white text-[14px] font-medium shadow-[0_4px_12px_rgba(255,77,56,0.22)] transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98]"
                 >
                   <span>{t.suiteShowcase.exploreModule}</span>
                   <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -189,7 +190,7 @@ export function InteractiveSuiteSection() {
               <SuiteSimplePreview tabId={activeTab.id} isVi={isVi} />
             </div>
           </div>
-        </div>
+        </SpotlightCard>
       </div>
     </section>
   );

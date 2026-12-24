@@ -207,15 +207,28 @@
 
 .text-blur-wipe .reveal-char {
   display: inline-block;
-  opacity: 1 !important;
-  filter: none !important;
-  transform: translateY(0) !important;
+  opacity: 0;
+  filter: none;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: min(calc(var(--char-idx, 0) * 12ms), 420ms);
+  will-change: opacity, transform;
+}
+
+.text-blur-wipe.is-revealed .reveal-char,
+.text-blur-wipe[data-revealed="true"] .reveal-char,
+.is-revealed .text-blur-wipe .reveal-char,
+[data-revealed="true"] .text-blur-wipe .reveal-char {
+  opacity: 1;
+  filter: none;
+  transform: translateY(0);
 }
 
 .text-blur-wipe-sub {
-  opacity: 1 !important;
-  filter: none !important;
-  transform: translateY(0) !important;
+  opacity: 0.98;
+  filter: none;
+  transform: translateY(0);
 }
 
 .scroll-fade-up {
@@ -780,6 +793,180 @@
   animation: floatingPillIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* ================= PRO POLISH: SPOTLIGHT, SHIMMER, HERO CHOREOGRAPHY ================= */
+
+/* Subtle cursor-tracking spotlight (zero React re-renders) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --spot-opacity: 0;
+  --spot-color: rgba(255, 77, 56, 0.08);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    var(--spot-color),
+    transparent 60%
+  );
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Brand button subtle sheen sweep on hover */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: btnShimmerSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes btnShimmerSweep {
+  from {
+    left: -75%;
+  }
+  to {
+    left: 135%;
+  }
+}
+
+/* Hero crisp entrance choreography */
+@keyframes heroEnterUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter-up {
+  opacity: 0;
+  animation: heroEnterUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+/* Avoid double-hiding TextBlurWipe chars inside hero-enter-up containers */
+.hero-enter-up .text-blur-wipe .reveal-char {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@keyframes heroNodeEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.76) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-node-enter {
+  opacity: 0;
+  animation: heroNodeEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+/* Clean architectural grid lines fading at edges (100% light, non-slop) */
+.hero-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 64% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 64% at 50% 42%, #000 35%, transparent 100%);
+}
+
+/* Live status ping ring */
+@keyframes statusPingRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.status-ping-ring {
+  animation: statusPingRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Counter-rotation for orbit avatars so faces always stay upright */
+.avatar-counter-orbit {
+  animation: orbitReverseSlow 60s linear infinite;
+}
+
+@keyframes ambientFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.ambient-float-slow {
+  animation: ambientFloatSlow 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes testiProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.testi-progress-bar {
+  transform-origin: left;
+  animation: testiProgress 4.5s linear forwards;
+}
+
+/* Subtle glass elevation hover for canvas cards */
+.canvas-card:hover {
+  border-color: #D8DCE3;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .suite-panel-enter,
   .suite-progress-bar,
@@ -797,10 +984,20 @@
   .eq-bar,
   .subpage-hero-enter,
   .animate-orbit-reverse-slow,
-  .marquee-track {
+  .marquee-track,
+  .hero-enter-up,
+  .hero-node-enter,
+  .btn-shimmer::after,
+  .status-ping-ring,
+  .avatar-counter-orbit,
+  .ambient-float-slow,
+  .testi-progress-bar {
     animation: none !important;
   }
 
+  .text-blur-wipe .reveal-char,
+  .hero-enter-up,
+  .hero-node-enter,
   .chip-pop-in,
   .row-slide-in,
   .subpage-hero-enter,
@@ -809,6 +1006,10 @@
   .scroll-scale-up {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .spotlight-card::before {
+    display: none !important;
   }
 
   .bar-fill-in {

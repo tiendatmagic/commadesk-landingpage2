@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { TextBlurWipe } from '@/components/ui/TextBlurWipe';
 import { ArrowRightIcon, CheckCircleIcon } from '@/components/ui/UIIcons';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 const SOLUTION_ICONS: Record<string, string> = {
   enterprise: '/icons-webp/enterprise.webp',
@@ -104,10 +105,10 @@ export function SolutionsSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveIdx(idx)}
-                  className={`group flex items-center gap-3.5 p-4 rounded-2xl border text-left cursor-pointer transition-[background-color,border-color,transform] duration-200 ${
+                  className={`group flex items-center gap-3.5 p-4 rounded-2xl border text-left cursor-pointer transition-[background-color,border-color,transform,box-shadow] duration-200 ${
                     isActive
-                      ? 'bg-[#FF4D38] border-[#FF4D38] text-white shadow-[0_8px_20px_rgba(255,77,56,0.22)]'
-                      : 'bg-[#F9FAFB] border-[#E4E7EC] text-[#111827] hover:bg-white hover:border-[#D0D5DD]'
+                      ? 'btn-shimmer bg-[#FF4D38] border-[#FF4D38] text-white shadow-[0_10px_24px_rgba(255,77,56,0.26)]'
+                      : 'bg-[#F9FAFB] border-[#E4E7EC] text-[#111827] hover:bg-white hover:border-[#D0D5DD] hover:translate-x-0.5'
                   }`}
                 >
                   <span className="w-11 h-11 rounded-xl bg-white border border-[#E4E7EC] flex items-center justify-center p-2 shrink-0 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
@@ -143,7 +144,7 @@ export function SolutionsSection() {
 
           {/* Right Detailed Industry Stage */}
           <div className="lg:col-span-8">
-            <div
+            <SpotlightCard
               key={current.id}
               className="suite-panel-enter h-full rounded-2xl sm:rounded-3xl bg-[#F9FAFB] border border-[#E4E7EC] p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-7"
             >
@@ -222,7 +223,7 @@ export function SolutionsSection() {
                   ))}
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
           </div>
         </div>
       </div>

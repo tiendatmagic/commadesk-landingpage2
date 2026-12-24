@@ -22,7 +22,17 @@ export function SubpageCTA({ moduleName }: SubpageCTAProps) {
       id="demo"
       className="canvas-card scroll-scale-up scroll-mt-24 bg-[#FF4D38] rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-16 relative overflow-hidden text-white"
     >
-      <div className="max-w-4xl mx-auto text-center">
+      {/* Subtle rotating architectural rings for depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 -left-24 w-72 h-72 rounded-full border border-white/15 animate-orbit-slow"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -right-24 w-80 h-80 rounded-full border border-dashed border-white/20 animate-orbit-reverse-slow"
+      />
+
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         <p className="text-[13px] font-medium text-white/80 mb-3">
           {language === 'vi'
             ? `Triển khai ${moduleName}`
@@ -40,7 +50,7 @@ export function SubpageCTA({ moduleName }: SubpageCTAProps) {
         <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-xs sm:max-w-none mx-auto">
           <a
             href="mailto:contact@aqptech.vn"
-            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-[#FFF5F3] text-[#FF4D38] font-semibold text-[14px] transition-[background-color,transform] duration-150 active:scale-[0.98] text-center"
+            className="btn-shimmer inline-flex items-center justify-center gap-2 w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-[#FFF5F3] text-[#FF4D38] font-semibold text-[14px] shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:scale-[0.98] text-center"
           >
             <MailIcon className="w-4 h-4 shrink-0" />
             <span>contact@aqptech.vn</span>

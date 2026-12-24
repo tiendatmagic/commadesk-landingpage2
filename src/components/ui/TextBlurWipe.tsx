@@ -20,22 +20,22 @@ export function TextBlurWipe({
     const el = containerRef.current;
     if (!el) return;
 
-    // Đảm bảo chữ luôn sắc nét sau tối đa 350ms dù cuộn nhanh hay observer bị trễ
+    // Đảm bảo chữ luôn hiển thị sắc nét sau tối đa 700ms dù cuộn nhanh hay observer bị trễ
     const timer = setTimeout(() => {
       setIsRevealed(true);
-    }, 350);
+    }, 700);
 
     if (typeof IntersectionObserver !== 'undefined') {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              setIsRevealed(true);
+              requestAnimationFrame(() => setIsRevealed(true));
               observer.disconnect();
             }
           });
         },
-        { threshold: 0.02, rootMargin: '120px 0px 120px 0px' }
+        { threshold: 0.05, rootMargin: '40px 0px -20px 0px' }
       );
       observer.observe(el);
 

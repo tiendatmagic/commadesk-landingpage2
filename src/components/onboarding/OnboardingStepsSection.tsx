@@ -49,16 +49,21 @@ export function OnboardingStepsSection() {
 
       {/* 4-Step Grid */}
       <div
-        className="scroll-fade-up max-w-[1360px] mx-auto relative"
+        className="max-w-[1360px] mx-auto relative"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        {/* Animated horizontal connector line on desktop */}
+        {/* Animated horizontal connector line on desktop following activeStep */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-[2px] bg-[#EAECF0] rounded-full overflow-hidden"
+          className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-[2.5px] bg-[#EAECF0] rounded-full overflow-hidden"
         >
-          <div className="onboarding-connector-fill h-full w-full bg-[#FF4D38]/35" />
+          <div
+            className="h-full w-full bg-[#FF4D38] origin-left transition-transform duration-500 ease-out"
+            style={{
+              transform: `scaleX(${((activeStep + 1) / Math.max(t.onboarding.steps.length, 1)).toFixed(3)})`,
+            }}
+          />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 relative z-10">
@@ -127,7 +132,7 @@ export function OnboardingStepsSection() {
         <div className="mt-9 sm:mt-11 flex justify-center">
           <a
             href="#contact"
-            className="group inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#FF4D38] hover:bg-[#E03E2A] text-white text-[14px] font-medium shadow-[0_4px_12px_rgba(255,77,56,0.22)] transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98]"
+            className="btn-shimmer group inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#FF4D38] hover:bg-[#E03E2A] text-white text-[14px] font-medium shadow-[0_6px_16px_rgba(255,77,56,0.25)] hover:shadow-[0_10px_22px_rgba(255,77,56,0.32)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
           >
             <span>{t.onboarding.ctaLabel}</span>
             <ArrowRightIcon className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

@@ -164,6 +164,12 @@ export function ArcCarousel() {
           id="arcContainer"
           className="relative w-full h-44 sm:h-52 md:h-60 lg:h-64 xl:h-72 flex items-center justify-center overflow-visible"
         >
+          {/* Subtle Ambient Glow Under Active Center Tile */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-[radial-gradient(circle,rgba(255,77,56,0.1)_0%,transparent_68%)]"
+          />
+
           <div
             id="arcTrack"
             className="relative w-full max-w-[840px] md:max-w-[920px] lg:max-w-[1000px] xl:max-w-[1060px] h-40 sm:h-48 md:h-56 lg:h-60 xl:h-64 flex items-center justify-center"
@@ -222,7 +228,13 @@ export function ArcCarousel() {
                     opacity,
                   }}
                 >
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 xl:w-[140px] xl:h-[140px] rounded-2xl bg-[#F9FAFB] flex items-center justify-center p-3.5 sm:p-4 md:p-5 lg:p-6 shadow-[0_4px_14px_rgba(16,24,40,0.05)] border border-[#E4E7EC]">
+                  <div
+                    className={`w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 xl:w-[140px] xl:h-[140px] rounded-2xl flex items-center justify-center p-3.5 sm:p-4 md:p-5 lg:p-6 border transition-[background-color,border-color,box-shadow] duration-300 ${
+                      relIndex === 0
+                        ? 'bg-white border-[#FF4D38]/40 shadow-[0_14px_34px_rgba(255,77,56,0.14),0_4px_12px_rgba(16,24,40,0.06)] ring-4 ring-[#FFF5F3]'
+                        : 'bg-[#F9FAFB] border-[#E4E7EC] shadow-[0_4px_14px_rgba(16,24,40,0.05)]'
+                    }`}
+                  >
                     {APP_ICONS[app.id]}
                   </div>
                 </div>
@@ -252,6 +264,27 @@ export function ArcCarousel() {
           >
             {language === 'vi' ? (currentApp.descVi || currentApp.desc) : (currentApp.descEn || currentApp.desc)}
           </p>
+        </div>
+
+        {/* Clickable Indicator Dots */}
+        <div className="mt-5 flex items-center justify-center gap-2">
+          {INTEGRATION_APPS.map((app, dotIdx) => {
+            const label = language === 'vi' ? (app.nameVi || app.name) : (app.nameEn || app.name);
+            return (
+              <button
+                key={app.id}
+                type="button"
+                onClick={() => handleTileClick(dotIdx)}
+                aria-label={label}
+                title={label}
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-250 cursor-pointer ${
+                  dotIdx === currentIndex
+                    ? 'w-7 bg-[#FF4D38]'
+                    : 'w-2 bg-slate-200 hover:bg-slate-300'
+                }`}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

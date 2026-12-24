@@ -264,6 +264,16 @@ export function TestimonialsSection() {
         title="Click to cycle customer stories"
       >
         <div className="relative w-full max-w-[1240px] h-[450px] sm:h-[480px] md:h-[500px] mx-auto flex items-center justify-center overflow-visible">
+          {/* Subtle rotating architectural halo behind envelope/cards */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] rounded-full border border-dashed border-[#FF4D38]/18 animate-orbit-slow"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,77,56,0.06)_0%,transparent_70%)]"
+          />
+
           <div
             id="leftTiltCard"
             className="testi-fanout-card absolute left-1/2 top-1/2 w-[275px] min-[390px]:w-[320px] sm:w-[380px] md:w-[410px] lg:w-[430px] h-[440px] sm:h-[490px] md:h-[520px] lg:h-[540px] rounded-2xl sm:rounded-3xl z-10 pointer-events-none"
@@ -315,7 +325,14 @@ export function TestimonialsSection() {
             <ArrowLeftIcon className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-2.5 px-3.5 h-10 bg-white rounded-[10px] border border-slate-900/[0.08] shadow-[0_1px_2px_rgba(17,24,39,0.05)]">
+          <div className="relative overflow-hidden flex items-center gap-2.5 px-3.5 h-10 bg-white rounded-[10px] border border-slate-900/[0.08] shadow-[0_1px_2px_rgba(17,24,39,0.05)]">
+            {hasFannedOut && (
+              <span
+                key={`tprog-${currentIdx}`}
+                aria-hidden="true"
+                className="testi-progress-bar absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF4D38]"
+              />
+            )}
             <span className="font-mono tabular-nums text-[12px] font-medium text-[#6B7487] select-none">
               {currentIdx + 1}&nbsp;{t.testimonials.counterOf}&nbsp;{TESTIMONIALS_DATA.length}
             </span>

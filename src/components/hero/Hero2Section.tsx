@@ -16,14 +16,20 @@ export function Hero2Section() {
       {/* 8 Orbiting Avatars Dual Wheel */}
       <HeroDualOrbit />
 
+      {/* Subtle Brand Ambient Glow Behind Center Copy */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full bg-[radial-gradient(circle,rgba(255,77,56,0.08)_0%,rgba(255,77,56,0.02)_46%,transparent_72%)]"
+      />
+
       {/* Subtle Counter-Rotating Dashed Rings Behind Center Copy */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] lg:w-[540px] lg:h-[540px] rounded-full border border-dashed border-slate-200/80 animate-orbit-slow"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] lg:w-[540px] lg:h-[540px] rounded-full border border-dashed border-[#FF4D38]/20 animate-orbit-slow"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] lg:w-[420px] lg:h-[420px] rounded-full border border-dashed border-slate-200/60 animate-orbit-reverse-slow"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] lg:w-[420px] lg:h-[420px] rounded-full border border-dashed border-slate-200/75 animate-orbit-reverse-slow"
       />
 
       {/* Center Content */}
@@ -49,7 +55,7 @@ export function Hero2Section() {
           <div className="mt-7 flex justify-center w-full max-w-xs sm:max-w-none mx-auto">
             <a
               href="#suite"
-              className="inline-flex items-center justify-center w-full sm:w-auto h-11 px-6 rounded-xl text-white font-medium text-[14px] bg-[#FF4D38] hover:bg-[#E03E2A] shadow-[0_4px_12px_rgba(255,77,56,0.22)] transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] text-center"
+              className="btn-shimmer inline-flex items-center justify-center w-full sm:w-auto h-11 px-6 rounded-xl text-white font-medium text-[14px] bg-[#FF4D38] hover:bg-[#E03E2A] shadow-[0_6px_16px_rgba(255,77,56,0.26)] hover:shadow-[0_10px_22px_rgba(255,77,56,0.32)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] text-center"
             >
               {language === 'vi' ? 'Khám phá Không gian làm việc' : 'Explore workspace'}
             </a>

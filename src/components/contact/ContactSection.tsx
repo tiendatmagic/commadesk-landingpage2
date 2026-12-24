@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { TextBlurWipe } from '@/components/ui/TextBlurWipe';
 import {
   ArrowRightIcon,
+  CheckIcon,
   GlobeIcon,
   MailIcon,
   PhoneIcon,
@@ -51,8 +52,18 @@ export function ContactSection() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Brand-Orange Anchor Panel (Real AQPTech Channels) */}
-        <div className="lg:col-span-5 bg-[#FF4D38] text-white p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-          <div className="scroll-blur-reveal">
+        <div className="lg:col-span-5 bg-[#FF4D38] text-white p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 relative overflow-hidden">
+          {/* Subtle architectural dashed circles for depth (no rainbow slop) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full border border-white/15 animate-orbit-slow"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 -left-20 w-64 h-64 rounded-full border border-dashed border-white/20 animate-orbit-reverse-slow"
+          />
+
+          <div className="scroll-blur-reveal relative z-10">
             <p className="text-[13px] font-medium text-white/80 mb-2">
               {t.contact.badge}
             </p>
@@ -67,7 +78,7 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 relative z-10">
             {t.contact.channels.map((channel, idx) => {
               const isExternal = channel.href.startsWith('http');
               return (
@@ -120,13 +131,14 @@ export function ContactSection() {
                       key={label}
                       type="button"
                       onClick={() => toggleInterest(label)}
-                      className={`px-3.5 py-2 rounded-xl border text-[13px] font-medium cursor-pointer active:scale-[0.96] transition-[transform,background-color,border-color,color] duration-150 ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-[13px] font-medium cursor-pointer active:scale-[0.96] transition-[transform,background-color,border-color,color,box-shadow] duration-150 ${
                         selected
-                          ? 'bg-[#FF4D38] border-[#FF4D38] text-white'
-                          : 'bg-[#F9FAFB] border-[#E4E7EC] text-[#344054] hover:bg-white hover:border-[#D0D5DD]'
+                          ? 'bg-[#FF4D38] border-[#FF4D38] text-white shadow-[0_6px_14px_rgba(255,77,56,0.22)]'
+                          : 'bg-[#F9FAFB] border-[#E4E7EC] text-[#344054] hover:bg-white hover:border-[#FF4D38]/35'
                       }`}
                     >
-                      {label}
+                      {selected && <CheckIcon className="w-3.5 h-3.5 shrink-0" />}
+                      <span>{label}</span>
                     </button>
                   );
                 })}
@@ -137,7 +149,7 @@ export function ContactSection() {
             <div className="mt-8 pt-6 border-t border-[#E4E7EC] flex flex-col sm:flex-row flex-wrap gap-3">
               <a
                 href={mailtoHref}
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#FF4D38] hover:bg-[#E03E2A] text-white text-[14px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                className="btn-shimmer inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#FF4D38] hover:bg-[#E03E2A] text-white text-[14px] font-medium shadow-[0_6px_16px_rgba(255,77,56,0.24)] hover:shadow-[0_10px_22px_rgba(255,77,56,0.3)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <MailIcon className="w-4 h-4 shrink-0" />
                 <span>{box.emailButton}</span>

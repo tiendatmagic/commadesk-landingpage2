@@ -8,68 +8,69 @@ export function NetworkConnectingLines() {
   return (
     <>
       <svg
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        strokeWidth="1.8"
-      >
-        {/* Base hairline branches */}
-        <g className="stroke-slate-200">
-          <line x1="50%" y1="48%" x2="35%" y2="48%" />
-          <line x1="35%" y1="48%" x2="25%" y2="24%" />
-          <line x1="35%" y1="48%" x2="14%" y2="48%" />
-          <line x1="35%" y1="48%" x2="25%" y2="74%" />
-
-          <line x1="50%" y1="48%" x2="65%" y2="48%" />
-          <line x1="65%" y1="48%" x2="76%" y2="24%" />
-          <line x1="65%" y1="48%" x2="88%" y2="48%" />
-          <line x1="65%" y1="48%" x2="79%" y2="70%" />
-        </g>
-
-        {/* Flowing signal overlay */}
-        <g
-          className="network-flow-line"
-          stroke="#FF4D38"
-          strokeOpacity="0.35"
-          strokeWidth="2"
-          strokeDasharray="6 14"
-          strokeLinecap="round"
-        >
-          <line x1="50%" y1="48%" x2="35%" y2="48%" />
-          <line x1="35%" y1="48%" x2="25%" y2="24%" />
-          <line x1="35%" y1="48%" x2="14%" y2="48%" />
-          <line x1="35%" y1="48%" x2="25%" y2="74%" />
-
-          <line x1="50%" y1="48%" x2="65%" y2="48%" />
-          <line x1="65%" y1="48%" x2="76%" y2="24%" />
-          <line x1="65%" y1="48%" x2="88%" y2="48%" />
-          <line x1="65%" y1="48%" x2="79%" y2="70%" />
-        </g>
-      </svg>
-
-      {/* Orange traveling signal dots (pure SVG, 60fps, zero JS) */}
-      <svg
-        viewBox="0 0 100 100"
+        viewBox="0 0 1000 340"
         preserveAspectRatio="none"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full pointer-events-none"
       >
-        <circle r="0.65" fill="#FF4D38">
-          <animateMotion dur="3.4s" repeatCount="indefinite" path="M50,48 L35,48 L25,24" />
-        </circle>
-        <circle r="0.65" fill="#FF4D38">
-          <animateMotion dur="3.8s" begin="0.8s" repeatCount="indefinite" path="M50,48 L35,48 L14,48" />
-        </circle>
-        <circle r="0.65" fill="#FF4D38">
-          <animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite" path="M50,48 L35,48 L25,74" />
-        </circle>
-        <circle r="0.65" fill="#FF4D38">
-          <animateMotion dur="3.5s" begin="0.4s" repeatCount="indefinite" path="M50,48 L65,48 L76,24" />
-        </circle>
-        <circle r="0.65" fill="#FF4D38">
-          <animateMotion dur="4.0s" begin="1.1s" repeatCount="indefinite" path="M50,48 L65,48 L88,48" />
-        </circle>
-        <circle r="0.65" fill="#FF4D38">
-          <animateMotion dur="3.7s" begin="1.9s" repeatCount="indefinite" path="M50,48 L65,48 L79,70" />
-        </circle>
+        {/* Base hairline orthogonal-bezier branches connecting Hub (500, 170) to 6 module nodes */}
+        <g fill="none" stroke="#E4E7EC" strokeWidth="1.6" strokeLinecap="round">
+          <path d="M500,170 C400,170 365,68 205,68" />
+          <path d="M500,170 L115,170" />
+          <path d="M500,170 C400,170 365,274 205,274" />
+
+          <path d="M500,170 C600,170 635,68 795,68" />
+          <path d="M500,170 L885,170" />
+          <path d="M500,170 C600,170 635,274 795,274" />
+        </g>
+
+        {/* Subtle flowing dashed signal lines */}
+        <g
+          fill="none"
+          className="network-flow-line"
+          stroke="#FF4D38"
+          strokeOpacity="0.34"
+          strokeWidth="1.8"
+          strokeDasharray="6 14"
+          strokeLinecap="round"
+        >
+          <path d="M500,170 C400,170 365,68 205,68" />
+          <path d="M500,170 L115,170" />
+          <path d="M500,170 C400,170 365,274 205,274" />
+
+          <path d="M500,170 C600,170 635,68 795,68" />
+          <path d="M500,170 L885,170" />
+          <path d="M500,170 C600,170 635,274 795,274" />
+        </g>
+
+        {/* Traveling brand-orange signal pulses (pure SVG 60fps, zero JS) */}
+        <g fill="#FF4D38">
+          <circle r="3.4">
+            <animateMotion dur="3.1s" repeatCount="indefinite" path="M500,170 C400,170 365,68 205,68" />
+          </circle>
+          <circle r="3.4">
+            <animateMotion dur="2.7s" begin="0.7s" repeatCount="indefinite" path="M500,170 L115,170" />
+          </circle>
+          <circle r="3.4">
+            <animateMotion dur="3.4s" begin="1.3s" repeatCount="indefinite" path="M500,170 C400,170 365,274 205,274" />
+          </circle>
+
+          <circle r="3.4">
+            <animateMotion dur="3.2s" begin="0.35s" repeatCount="indefinite" path="M500,170 C600,170 635,68 795,68" />
+          </circle>
+          <circle r="3.4">
+            <animateMotion dur="2.9s" begin="1.05s" repeatCount="indefinite" path="M500,170 L885,170" />
+          </circle>
+          <circle r="3.4">
+            <animateMotion dur="3.3s" begin="1.75s" repeatCount="indefinite" path="M500,170 C600,170 635,274 795,274" />
+          </circle>
+        </g>
+
+        {/* Hub-adjacent soft junction dots */}
+        <g fill="#FFFFFF" stroke="#FF4D38" strokeOpacity="0.4" strokeWidth="1.5">
+          <circle cx="395" cy="170" r="3.2" />
+          <circle cx="605" cy="170" r="3.2" />
+        </g>
       </svg>
     </>
   );

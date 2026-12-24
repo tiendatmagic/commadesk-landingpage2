@@ -27,12 +27,14 @@ export function CapabilitiesMarquee() {
         {doubled.map((item, idx) => (
           <span
             key={`${item}-${idx}`}
-            className="inline-flex items-center gap-6 sm:gap-10 shrink-0 text-[13.5px] sm:text-[14.5px] font-medium text-[#344054] whitespace-nowrap"
+            className="group inline-flex items-center gap-6 sm:gap-10 shrink-0 text-[13.5px] sm:text-[14.5px] font-medium text-[#344054] hover:text-[#101828] transition-colors whitespace-nowrap"
           >
-            <span>{item}</span>
+            <span className="px-3 py-1 rounded-full bg-[#F9FAFB] border border-[#EAECF0] group-hover:border-[#FF4D38]/30 group-hover:bg-[#FFF5F3] transition-colors">
+              {item}
+            </span>
             <span
               aria-hidden="true"
-              className="w-1.5 h-1.5 rounded-full bg-[#FF4D38]"
+              className="w-1.5 h-1.5 rounded-full bg-[#FF4D38]/80"
             />
           </span>
         ))}

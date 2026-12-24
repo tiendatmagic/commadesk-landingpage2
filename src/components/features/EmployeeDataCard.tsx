@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { FileTextIcon, MailIcon } from '@/components/ui/UIIcons';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
 export function EmployeeDataCard() {
   const { t } = useLanguage();
@@ -23,7 +24,7 @@ export function EmployeeDataCard() {
   }, []);
 
   return (
-    <div className="scroll-fade-up delay-250 md:col-span-2 elevate-card bg-white rounded-2xl p-6 border border-[#E4E7EC] shadow-[0_1px_3px_rgba(16,24,40,0.03)] flex flex-col justify-between relative overflow-hidden">
+    <SpotlightCard className="scroll-fade-up delay-250 md:col-span-2 elevate-card bg-white rounded-2xl p-6 border border-[#E4E7EC] shadow-[0_1px_3px_rgba(16,24,40,0.03)] flex flex-col justify-between relative overflow-hidden">
       {/* Leading Module Icon */}
       <div className="absolute top-6 left-6 w-10 h-10 rounded-xl bg-[#FFF1F0] border border-[#FFD4C9] flex items-center justify-center text-[#FF4D38] z-20">
         <FileTextIcon className="w-5 h-5" />
@@ -189,6 +190,6 @@ export function EmployeeDataCard() {
           {t.features.card4.desc}
         </p>
       </div>
-    </div>
+    </SpotlightCard>
   );
 }

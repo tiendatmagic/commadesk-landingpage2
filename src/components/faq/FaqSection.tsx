@@ -52,7 +52,9 @@ export function FaqSection() {
               <div
                 key={idx}
                 style={{ transitionDelay: `${Math.min(idx * 50, 260)}ms` }}
-                className="scroll-fade-up border-b border-[#E4E7EC]"
+                className={`scroll-fade-up border-b border-[#E4E7EC] border-l-2 pl-3 sm:pl-4 -ml-3 sm:-ml-4 transition-colors duration-200 ${
+                  isOpen ? 'border-l-[#FF4D38]' : 'border-l-transparent'
+                }`}
               >
                 <button
                   type="button"

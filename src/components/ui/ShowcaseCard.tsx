@@ -94,9 +94,6 @@ export function ShowcaseCard({
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-white border-b border-[#EAECF0]">
           {title ? (
             <div className="flex items-center gap-2.5 min-w-0">
-              {liveIndicator && (
-                <span className="w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-50 shrink-0" />
-              )}
               <span className="text-[13.5px] font-semibold text-[#101828] truncate">
                 {title}
               </span>
